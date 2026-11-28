@@ -1,0 +1,62 @@
+# Security and submission checklist
+
+## Functionality
+
+- [ ] Dashboard loads and navigation reaches every route.
+- [ ] Inventory search/filter/status update and receiving form work.
+- [ ] FEFO uses the earliest safe lot, spans lots, and reports shortages.
+- [ ] Ineligible, expired, and visit-interval households are blocked with a reason.
+- [ ] Appointment capacity excludes cancelled/no-show records and prevents overbooking.
+- [ ] Volunteer hours require valid values and approval before reports count them.
+- [ ] Date-range reports and CSV export work.
+- [ ] Settings persist after refresh and reset restores fictional seed data.
+- [ ] Unknown routes show a recovery link.
+- [ ] Empty and validation states are understandable.
+
+## Accessibility and responsive review
+
+- [ ] Complete primary workflows with keyboard only.
+- [ ] Confirm focus is visible and the skip link works.
+- [ ] Confirm form controls have labels and errors are announced.
+- [ ] Confirm status is not communicated by color alone.
+- [ ] Inspect desktop, tablet, and narrow-phone layouts.
+- [ ] Test reduced-motion preference and 200% zoom.
+- [ ] Run an automated accessibility check and manually inspect dialogs/tables.
+
+## Engineering verification
+
+- [ ] `npm install`
+- [ ] `npm run lint`
+- [ ] `npm run typecheck`
+- [ ] `npm test`
+- [ ] `npm run build`
+- [ ] `npm run loc`
+- [ ] Review test boundaries and production build warnings.
+- [ ] Confirm generated output is excluded from Git.
+
+## Privacy and security
+
+- [ ] `npm run scan`
+- [ ] Manually inspect names, emails, phones, notes, screenshots, and Git history.
+- [ ] Confirm no `.env`, credentials, private keys, tokens, cookies, or service URLs exist.
+- [ ] Confirm all people and organizations are clearly fictional.
+- [ ] Confirm no real eligibility, health, income, or contact records exist.
+- [ ] Confirm limitations in `SECURITY.md` and `README.md` are accurate.
+
+## Repository
+
+- [ ] Repository-specific Git email ends with `example.invalid`.
+- [ ] Several meaningful commits describe coherent milestones.
+- [ ] `git remote -v` prints nothing.
+- [ ] `git status --short` is clean before packaging.
+- [ ] `npm run verify`
+- [ ] Review tracked files with `git ls-files`.
+
+## Archive
+
+- [ ] `npm run zip`
+- [ ] Open the archive and confirm project files plus `.git` are present.
+- [ ] Confirm `node_modules`, `dist`, coverage, logs, local environment files, and older archives are absent.
+- [ ] Extract to a temporary directory and confirm Git history is readable.
+- [ ] Record the final exact substantive LOC from `npm run loc`.
+- [ ] Complete the ownership declaration accurately.
