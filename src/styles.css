@@ -318,6 +318,10 @@ kbd { padding: 4px 7px; border: 1px solid #cbd6cf; border-bottom-width: 2px; bor
 .location-range { color: var(--muted); font-size: 8px; }
 @media (max-width: 1100px) { .warehouse-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .warehouse-grid { grid-template-columns: 1fr; } }
+.campaign-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; padding: 18px; }
+.campaign-grid .entity-card small { color: var(--muted); font-size: 9px; }
+@media (max-width: 900px) { .campaign-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .campaign-grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 1100px) {
   .stats-grid { grid-template-columns: 1fr 1fr; }

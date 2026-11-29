@@ -14,6 +14,7 @@ import { NotFound } from './pages/NotFound'
 import { OperationsCenter } from './pages/OperationsCenter'
 import { AdvancedProvider } from './data/AdvancedContext'
 import { WarehouseOperations } from './pages/WarehouseOperations'
+import { SupplyWorkspace } from './pages/SupplyWorkspace'
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
             <Route path="inventory" element={<Inventory />} />
             <Route path="warehouse" element={<WarehouseOperations />} />
             <Route path="donors" element={<Donors />} />
+            <Route path="supply" element={<SupplyWorkspace />} />
             <Route path="households" element={<Households />} />
             <Route path="distributions" element={<Distributions />} />
             <Route path="appointments" element={<Appointments />} />
