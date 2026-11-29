@@ -17,6 +17,7 @@ import { WarehouseOperations } from './pages/WarehouseOperations'
 import { SupplyWorkspace } from './pages/SupplyWorkspace'
 import { ClientDistributionWorkspace } from './pages/ClientDistributionWorkspace'
 import { MobilePartnerWorkspace } from './pages/MobilePartnerWorkspace'
+import { WorkforceComplianceWorkspace } from './pages/WorkforceComplianceWorkspace'
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="distributions" element={<Distributions />} />
             <Route path="appointments" element={<Appointments />} />
             <Route path="volunteers" element={<Volunteers />} />
+            <Route path="workforce-compliance" element={<WorkforceComplianceWorkspace />} />
             <Route path="reports" element={<Reports />} />
             <Route path="operations" element={<OperationsCenter />} />
             <Route path="settings" element={<SettingsPage />} />

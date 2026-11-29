@@ -18,6 +18,7 @@ import {
   ShoppingBasket,
   ContactRound,
   MapPinned,
+  ShieldPlus,
   X,
 } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
@@ -34,6 +35,7 @@ const links = [
   { to: '/distributions', label: 'Distributions', icon: PackageOpen },
   { to: '/appointments', label: 'Appointments', icon: CalendarDays },
   { to: '/volunteers', label: 'Volunteers', icon: ClipboardList },
+  { to: '/workforce-compliance', label: 'Workforce & compliance', icon: ShieldPlus },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
   { to: '/operations', label: 'Operations center', icon: PanelsTopLeft },
   { to: '/settings', label: 'Settings & audit', icon: Settings },
