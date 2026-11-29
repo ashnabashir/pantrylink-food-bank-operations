@@ -17,6 +17,7 @@ import {
   Warehouse,
   ShoppingBasket,
   ContactRound,
+  MapPinned,
   X,
 } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
@@ -29,6 +30,7 @@ const links = [
   { to: '/supply', label: 'Supply workspace', icon: ShoppingBasket },
   { to: '/households', label: 'Households', icon: Users },
   { to: '/client-services', label: 'Client services', icon: ContactRound },
+  { to: '/field-operations', label: 'Mobile & partners', icon: MapPinned },
   { to: '/distributions', label: 'Distributions', icon: PackageOpen },
   { to: '/appointments', label: 'Appointments', icon: CalendarDays },
   { to: '/volunteers', label: 'Volunteers', icon: ClipboardList },
