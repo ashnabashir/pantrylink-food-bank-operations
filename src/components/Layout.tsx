@@ -9,6 +9,7 @@ import {
   HeartHandshake,
   LayoutDashboard,
   Menu,
+  PanelsTopLeft,
   PackageOpen,
   Settings,
   ShieldCheck,
@@ -26,6 +27,7 @@ const links = [
   { to: '/appointments', label: 'Appointments', icon: CalendarDays },
   { to: '/volunteers', label: 'Volunteers', icon: ClipboardList },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
+  { to: '/operations', label: 'Operations center', icon: PanelsTopLeft },
   { to: '/settings', label: 'Settings & audit', icon: Settings },
 ]
 

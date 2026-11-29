@@ -11,6 +11,7 @@ import { Volunteers } from './pages/Volunteers'
 import { Reports } from './pages/Reports'
 import { SettingsPage } from './pages/Settings'
 import { NotFound } from './pages/NotFound'
+import { OperationsCenter } from './pages/OperationsCenter'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="appointments" element={<Appointments />} />
             <Route path="volunteers" element={<Volunteers />} />
             <Route path="reports" element={<Reports />} />
+            <Route path="operations" element={<OperationsCenter />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
