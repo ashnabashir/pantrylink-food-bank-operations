@@ -1,31 +1,34 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { PantryProvider } from './data/PantryContext'
 import { Layout } from './components/Layout'
-import { Dashboard } from './pages/Dashboard'
-import { Inventory } from './pages/Inventory'
-import { Donors } from './pages/Donors'
-import { Households } from './pages/Households'
-import { Distributions } from './pages/Distributions'
-import { Appointments } from './pages/Appointments'
-import { Volunteers } from './pages/Volunteers'
-import { Reports } from './pages/Reports'
-import { SettingsPage } from './pages/Settings'
-import { NotFound } from './pages/NotFound'
-import { OperationsCenter } from './pages/OperationsCenter'
 import { AdvancedProvider } from './data/AdvancedContext'
-import { WarehouseOperations } from './pages/WarehouseOperations'
-import { SupplyWorkspace } from './pages/SupplyWorkspace'
-import { ClientDistributionWorkspace } from './pages/ClientDistributionWorkspace'
-import { MobilePartnerWorkspace } from './pages/MobilePartnerWorkspace'
-import { WorkforceComplianceWorkspace } from './pages/WorkforceComplianceWorkspace'
-import { DataGovernanceWorkspace } from './pages/DataGovernanceWorkspace'
+
+const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })))
+const Inventory = lazy(() => import('./pages/Inventory').then((module) => ({ default: module.Inventory })))
+const Donors = lazy(() => import('./pages/Donors').then((module) => ({ default: module.Donors })))
+const Households = lazy(() => import('./pages/Households').then((module) => ({ default: module.Households })))
+const Distributions = lazy(() => import('./pages/Distributions').then((module) => ({ default: module.Distributions })))
+const Appointments = lazy(() => import('./pages/Appointments').then((module) => ({ default: module.Appointments })))
+const Volunteers = lazy(() => import('./pages/Volunteers').then((module) => ({ default: module.Volunteers })))
+const Reports = lazy(() => import('./pages/Reports').then((module) => ({ default: module.Reports })))
+const SettingsPage = lazy(() => import('./pages/Settings').then((module) => ({ default: module.SettingsPage })))
+const NotFound = lazy(() => import('./pages/NotFound').then((module) => ({ default: module.NotFound })))
+const OperationsCenter = lazy(() => import('./pages/OperationsCenter').then((module) => ({ default: module.OperationsCenter })))
+const WarehouseOperations = lazy(() => import('./pages/WarehouseOperations').then((module) => ({ default: module.WarehouseOperations })))
+const SupplyWorkspace = lazy(() => import('./pages/SupplyWorkspace').then((module) => ({ default: module.SupplyWorkspace })))
+const ClientDistributionWorkspace = lazy(() => import('./pages/ClientDistributionWorkspace').then((module) => ({ default: module.ClientDistributionWorkspace })))
+const MobilePartnerWorkspace = lazy(() => import('./pages/MobilePartnerWorkspace').then((module) => ({ default: module.MobilePartnerWorkspace })))
+const WorkforceComplianceWorkspace = lazy(() => import('./pages/WorkforceComplianceWorkspace').then((module) => ({ default: module.WorkforceComplianceWorkspace })))
+const DataGovernanceWorkspace = lazy(() => import('./pages/DataGovernanceWorkspace').then((module) => ({ default: module.DataGovernanceWorkspace })))
+const ContinuityNutritionWorkspace = lazy(() => import('./pages/ContinuityNutritionWorkspace').then((module) => ({ default: module.ContinuityNutritionWorkspace })))
 
 export default function App() {
   return (
     <PantryProvider>
       <AdvancedProvider><BrowserRouter>
         <Routes>
-          <Route element={<Layout />}>
+          <Route element={<Suspense fallback={<div className="loading" role="status"><span /> Loading workspace…</div>}><Layout /></Suspense>}>
             <Route index element={<Dashboard />} />
             <Route path="inventory" element={<Inventory />} />
             <Route path="warehouse" element={<WarehouseOperations />} />
@@ -41,6 +44,7 @@ export default function App() {
             <Route path="reports" element={<Reports />} />
             <Route path="operations" element={<OperationsCenter />} />
             <Route path="data-governance" element={<DataGovernanceWorkspace />} />
+            <Route path="continuity" element={<ContinuityNutritionWorkspace />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>

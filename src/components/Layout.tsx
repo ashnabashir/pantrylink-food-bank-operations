@@ -20,6 +20,7 @@ import {
   MapPinned,
   ShieldPlus,
   Database,
+  Siren,
   X,
 } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
@@ -40,6 +41,7 @@ const links = [
   { to: '/reports', label: 'Reports', icon: BarChart3 },
   { to: '/operations', label: 'Operations center', icon: PanelsTopLeft },
   { to: '/data-governance', label: 'Data & governance', icon: Database },
+  { to: '/continuity', label: 'Nutrition & continuity', icon: Siren },
   { to: '/settings', label: 'Settings & audit', icon: Settings },
 ]
 

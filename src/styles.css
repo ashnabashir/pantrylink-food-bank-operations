@@ -590,6 +590,24 @@ kbd { padding: 4px 7px; border: 1px solid #cbd6cf; border-bottom-width: 2px; bor
 .issue-row span { display: grid; }
 .check-row { display: flex; gap: .6rem; align-items: center; padding: .35rem 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.nutrition-score { display: grid; gap: .5rem; margin: 1rem 0; }
+.nutrition-score > strong { font-size: 2.5rem; color: var(--primary); }
+.nutrition-score > span { color: var(--muted); }
+.work-order-row { display: grid; grid-template-columns: 1fr auto auto; gap: .75rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--border); }
+.work-order-row > div { display: grid; grid-template-columns: auto 1fr; gap: .35rem .65rem; align-items: center; }
+.work-order-row > div span { grid-column: 2; color: var(--muted); font-size: .82rem; }
+.continuity-functions { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.continuity-functions article { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; }
+.continuity-functions article > div { display: flex; align-items: center; gap: .6rem; }
+.continuity-functions article > div strong { flex: 1; }
+.continuity-functions article svg { width: 19px; color: var(--primary); }
+.continuity-functions article p, .continuity-functions article small { color: var(--muted); }
+.continuity-functions article ol { padding-left: 1.25rem; line-height: 1.7; }
+.complaint-list { display: grid; gap: .75rem; }
+.complaint-list article { display: grid; grid-template-columns: 1fr minmax(240px, .7fr); gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; }
+.complaint-list article > div { display: grid; gap: .4rem; align-content: start; }
+.complaint-list p { margin: 0; color: var(--muted); }
+.complaint-list small { padding-left: .5rem; border-left: 3px solid var(--warning); }
 @media (max-width: 1100px) {
   .three-column-builder { grid-template-columns: 1fr 1fr; }
   .three-column-builder > :last-child { grid-column: span 2; }
@@ -603,6 +621,7 @@ kbd { padding: 4px 7px; border: 1px solid #cbd6cf; border-bottom-width: 2px; bor
   .report-canvas { grid-template-columns: 1fr; }
   .report-widget.width-2, .report-widget.width-3 { grid-column: auto; }
   .approval-list article { flex-direction: column; }
+  .work-order-row, .complaint-list article { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
