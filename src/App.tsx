@@ -25,6 +25,9 @@ const ContinuityNutritionWorkspace = lazy(() => import('./pages/ContinuityNutrit
 const ServicePlanningWorkspace = lazy(() => import('./pages/ServicePlanningWorkspace').then((module) => ({ default: module.ServicePlanningWorkspace })))
 const ProcurementStewardshipWorkspace = lazy(() => import('./pages/ProcurementStewardshipWorkspace').then((module) => ({ default: module.ProcurementStewardshipWorkspace })))
 const NetworkImpactWorkspace = lazy(() => import('./pages/NetworkImpactWorkspace').then((module) => ({ default: module.NetworkImpactWorkspace })))
+const AssuranceWorkspace = lazy(() => import('./pages/AssuranceWorkspace').then((module) => ({ default: module.AssuranceWorkspace })))
+const CaseResolutionWorkspace = lazy(() => import('./pages/CaseResolutionWorkspace').then((module) => ({ default: module.CaseResolutionWorkspace })))
+const AccessAnalyticsWorkspace = lazy(() => import('./pages/AccessAnalyticsWorkspace').then((module) => ({ default: module.AccessAnalyticsWorkspace })))
 
 export default function App() {
   return (
@@ -51,6 +54,9 @@ export default function App() {
             <Route path="service-planning" element={<ServicePlanningWorkspace />} />
             <Route path="procurement-stewardship" element={<ProcurementStewardshipWorkspace />} />
             <Route path="network-impact" element={<NetworkImpactWorkspace />} />
+            <Route path="assurance" element={<AssuranceWorkspace />} />
+            <Route path="case-resolution" element={<CaseResolutionWorkspace />} />
+            <Route path="access-analytics" element={<AccessAnalyticsWorkspace />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>

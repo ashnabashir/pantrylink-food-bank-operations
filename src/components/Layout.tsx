@@ -24,6 +24,9 @@ import {
   CalendarRange,
   Handshake,
   Network,
+  ClipboardCheck,
+  MessageSquareWarning,
+  ChartNoAxesCombined,
   X,
 } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
@@ -48,6 +51,9 @@ const links = [
   { to: '/service-planning', label: 'Service planning', icon: CalendarRange },
   { to: '/procurement-stewardship', label: 'Procurement & stewardship', icon: Handshake },
   { to: '/network-impact', label: 'Network & impact', icon: Network },
+  { to: '/assurance', label: 'Operational assurance', icon: ClipboardCheck },
+  { to: '/case-resolution', label: 'Cases & complaints', icon: MessageSquareWarning },
+  { to: '/access-analytics', label: 'Access & analytics', icon: ChartNoAxesCombined },
   { to: '/settings', label: 'Settings & audit', icon: Settings },
 ]
 
