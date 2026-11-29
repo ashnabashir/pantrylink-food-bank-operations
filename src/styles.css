@@ -608,6 +608,45 @@ kbd { padding: 4px 7px; border: 1px solid #cbd6cf; border-bottom-width: 2px; bor
 .complaint-list article > div { display: grid; gap: .4rem; align-content: start; }
 .complaint-list p { margin: 0; color: var(--muted); }
 .complaint-list small { padding-left: .5rem; border-left: 3px solid var(--warning); }
+.slot-calendar { display: grid; gap: 1.25rem; }
+.slot-calendar section > h3 { margin: 0 0 .65rem; }
+.slot-calendar section > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .55rem; }
+.slot-calendar article { display: grid; gap: .3rem; padding: .75rem; border: 1px solid var(--border); border-radius: 10px; }
+.slot-calendar article span, .slot-calendar article small { color: var(--muted); font-size: .78rem; }
+.no-show-row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+.no-show-row > div { display: grid; }
+.no-show-row span { color: var(--muted); font-size: .82rem; }
+.waitlist { display: grid; gap: .5rem; }
+.waitlist article { display: grid; grid-template-columns: 28px 1fr auto auto; gap: .75rem; align-items: center; padding: .75rem; border: 1px solid var(--border); border-radius: 10px; }
+.waitlist article > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.waitlist article > div { display: grid; }
+.waitlist small { color: var(--muted); }
+.verification-row { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem 0; border-bottom: 1px solid var(--border); }
+.verification-row span { display: grid; }
+.verification-row small { color: var(--muted); }
+.decision-banner { display: grid; gap: .75rem; padding: 1rem; border-radius: 12px; }
+.decision-banner.approved, .decision-banner.provisional { background: var(--success-soft); }
+.decision-banner.denied { background: var(--danger-soft); }
+.decision-banner > div { display: flex; gap: .6rem; align-items: center; }
+.decision-banner > div span { display: grid; text-transform: capitalize; }
+.decision-banner p { margin: 0; }
+.request-total { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; border-radius: 10px; background: var(--surface-soft); }
+.request-total strong { font-size: 1.3rem; }
+.stewardship-list { display: grid; gap: .5rem; }
+.stewardship-list article { display: grid; grid-template-columns: 24px 1fr auto; gap: .75rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.stewardship-list article > div { display: grid; }
+.stewardship-list article span { color: var(--muted); font-size: .82rem; }
+.stewardship-list article svg { color: var(--primary); }
+.compliance-row, .credential-row { display: grid; grid-template-columns: 24px 1fr auto; gap: .75rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+.compliance-row > div, .credential-row > div { display: grid; }
+.compliance-row span, .credential-row span { color: var(--muted); font-size: .82rem; }
+.compliance-row svg, .credential-row svg { color: var(--primary); }
+.milestone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.milestone-grid article { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; }
+.milestone-grid article > div:first-child { display: flex; gap: .6rem; align-items: center; }
+.milestone-grid article > div:first-child strong { flex: 1; }
+.milestone-grid article small, .milestone-grid article p { color: var(--muted); }
+.milestone-grid article p { margin: 0; }
 @media (max-width: 1100px) {
   .three-column-builder { grid-template-columns: 1fr 1fr; }
   .three-column-builder > :last-child { grid-column: span 2; }
@@ -622,6 +661,8 @@ kbd { padding: 4px 7px; border: 1px solid #cbd6cf; border-bottom-width: 2px; bor
   .report-widget.width-2, .report-widget.width-3 { grid-column: auto; }
   .approval-list article { flex-direction: column; }
   .work-order-row, .complaint-list article { grid-template-columns: 1fr; }
+  .waitlist article { grid-template-columns: 28px 1fr auto; }
+  .waitlist article .button { grid-column: 2 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }

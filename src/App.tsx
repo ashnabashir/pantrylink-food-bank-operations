@@ -22,6 +22,9 @@ const MobilePartnerWorkspace = lazy(() => import('./pages/MobilePartnerWorkspace
 const WorkforceComplianceWorkspace = lazy(() => import('./pages/WorkforceComplianceWorkspace').then((module) => ({ default: module.WorkforceComplianceWorkspace })))
 const DataGovernanceWorkspace = lazy(() => import('./pages/DataGovernanceWorkspace').then((module) => ({ default: module.DataGovernanceWorkspace })))
 const ContinuityNutritionWorkspace = lazy(() => import('./pages/ContinuityNutritionWorkspace').then((module) => ({ default: module.ContinuityNutritionWorkspace })))
+const ServicePlanningWorkspace = lazy(() => import('./pages/ServicePlanningWorkspace').then((module) => ({ default: module.ServicePlanningWorkspace })))
+const ProcurementStewardshipWorkspace = lazy(() => import('./pages/ProcurementStewardshipWorkspace').then((module) => ({ default: module.ProcurementStewardshipWorkspace })))
+const NetworkImpactWorkspace = lazy(() => import('./pages/NetworkImpactWorkspace').then((module) => ({ default: module.NetworkImpactWorkspace })))
 
 export default function App() {
   return (
@@ -45,6 +48,9 @@ export default function App() {
             <Route path="operations" element={<OperationsCenter />} />
             <Route path="data-governance" element={<DataGovernanceWorkspace />} />
             <Route path="continuity" element={<ContinuityNutritionWorkspace />} />
+            <Route path="service-planning" element={<ServicePlanningWorkspace />} />
+            <Route path="procurement-stewardship" element={<ProcurementStewardshipWorkspace />} />
+            <Route path="network-impact" element={<NetworkImpactWorkspace />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>

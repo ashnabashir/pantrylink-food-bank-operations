@@ -21,6 +21,9 @@ import {
   ShieldPlus,
   Database,
   Siren,
+  CalendarRange,
+  Handshake,
+  Network,
   X,
 } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
@@ -42,6 +45,9 @@ const links = [
   { to: '/operations', label: 'Operations center', icon: PanelsTopLeft },
   { to: '/data-governance', label: 'Data & governance', icon: Database },
   { to: '/continuity', label: 'Nutrition & continuity', icon: Siren },
+  { to: '/service-planning', label: 'Service planning', icon: CalendarRange },
+  { to: '/procurement-stewardship', label: 'Procurement & stewardship', icon: Handshake },
+  { to: '/network-impact', label: 'Network & impact', icon: Network },
   { to: '/settings', label: 'Settings & audit', icon: Settings },
 ]
 
