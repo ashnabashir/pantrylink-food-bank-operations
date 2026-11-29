@@ -111,7 +111,6 @@ export function Layout() {
     </div>
   )
 }
-
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className="brand">
@@ -120,3 +119,4 @@ function Brand({ compact = false }: { compact?: boolean }) {
     </div>
   )
 }
+
