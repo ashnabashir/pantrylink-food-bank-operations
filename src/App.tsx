@@ -12,15 +12,18 @@ import { Reports } from './pages/Reports'
 import { SettingsPage } from './pages/Settings'
 import { NotFound } from './pages/NotFound'
 import { OperationsCenter } from './pages/OperationsCenter'
+import { AdvancedProvider } from './data/AdvancedContext'
+import { WarehouseOperations } from './pages/WarehouseOperations'
 
 export default function App() {
   return (
     <PantryProvider>
-      <BrowserRouter>
+      <AdvancedProvider><BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Dashboard />} />
             <Route path="inventory" element={<Inventory />} />
+            <Route path="warehouse" element={<WarehouseOperations />} />
             <Route path="donors" element={<Donors />} />
             <Route path="households" element={<Households />} />
             <Route path="distributions" element={<Distributions />} />
@@ -32,7 +35,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </BrowserRouter></AdvancedProvider>
     </PantryProvider>
   )
 }

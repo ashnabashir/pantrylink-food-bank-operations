@@ -14,6 +14,7 @@ import {
   Settings,
   ShieldCheck,
   Users,
+  Warehouse,
   X,
 } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
@@ -21,6 +22,7 @@ import { usePantry } from '../data/PantryContext'
 const links = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/inventory', label: 'Inventory', icon: Boxes },
+  { to: '/warehouse', label: 'Warehouse & safety', icon: Warehouse },
   { to: '/donors', label: 'Donors & donations', icon: HeartHandshake },
   { to: '/households', label: 'Households', icon: Users },
   { to: '/distributions', label: 'Distributions', icon: PackageOpen },

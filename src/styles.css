@@ -306,6 +306,18 @@ tbody tr:hover { background: #fbfcfb; }
 .shortcut-list { padding: 0 20px 15px; }
 .shortcut-list > div { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
 kbd { padding: 4px 7px; border: 1px solid #cbd6cf; border-bottom-width: 2px; border-radius: 5px; background: #fafcfa; color: var(--ink); font: 9px ui-monospace, monospace; }
+.warehouse-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.location-card { padding: 17px; }
+.location-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.location-heading > div { flex: 1; }
+.location-heading h2 { font-size: 12px; margin: 0 0 2px; }
+.location-heading p { color: var(--muted); font-size: 9px; margin: 0; text-transform: capitalize; }
+.location-icon { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 9px; background: #f0f3f1; color: var(--brand); }
+.location-icon.refrigerated { color: #27769c; background: #e8f4fa; }
+.location-icon.frozen { color: #675aa0; background: #eeebf8; }
+.location-range { color: var(--muted); font-size: 8px; }
+@media (max-width: 1100px) { .warehouse-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .warehouse-grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 1100px) {
   .stats-grid { grid-template-columns: 1fr 1fr; }

@@ -15,6 +15,7 @@ import {
   WalletCards,
 } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
+import { useAdvanced } from '../data/AdvancedContext'
 import { detectHouseholdDuplicates, manifestCapacity, validateGoal, validateRoute } from '../domain/caseLogisticsService'
 import { createBackup, evaluateKpi, previewCsv, validateFormDefinition } from '../domain/administrationService'
 import type { FormDefinition, HouseholdGoal, MobileRoute, MobileStop, Vehicle } from '../domain/advancedTypes'
@@ -40,6 +41,7 @@ const demoStops: MobileStop[] = [
 
 export function OperationsCenter() {
   const { state } = usePantry()
+  const { state: advanced, actions: advancedActions } = useAdvanced()
   const [section, setSection] = useState<Section>('cases')
   const [goalOpen, setGoalOpen] = useState(false)
   const [backupMessage, setBackupMessage] = useState('')
@@ -67,7 +69,11 @@ export function OperationsCenter() {
       return parsed
     },
   }), [csv])
-  const routeIssues = validateRoute(demoRoutes[0], demoVehicles[1], demoStops)
+  const currentRoute = advanced.routes[0] ?? demoRoutes[0]
+  const currentVehicle = advanced.vehicles.find((vehicle) => vehicle.id === currentRoute.vehicleId) ?? demoVehicles[1]
+  const currentStops = advanced.stops.filter((stop) => stop.routeId === currentRoute.id)
+  const displayedStops = currentStops.length ? currentStops : demoStops
+  const routeIssues = validateRoute(currentRoute, currentVehicle, displayedStops)
   const form: FormDefinition = {
     id: 'form-demo',
     name: 'Mobile stop feedback',
@@ -118,7 +124,10 @@ export function OperationsCenter() {
         {tabs.map(({ id, label, icon: Icon }) => <button key={id} role="tab" aria-selected={section === id} className={section === id ? 'active' : ''} onClick={() => setSection(id)}><Icon />{label}</button>)}
       </div>
       {section === 'cases' && <CaseSection households={state.households.length} duplicates={duplicates.length} onAddGoal={() => setGoalOpen(true)} />}
-      {section === 'mobile' && <MobileSection routeIssues={routeIssues.length} />}
+      {section === 'mobile' && <MobileSection route={currentRoute} vehicle={currentVehicle} stops={displayedStops} routeIssues={routeIssues.length} onPersist={() => {
+        if (!advanced.routes.some((entry) => entry.id === demoRoutes[0].id)) advancedActions.add('routes', demoRoutes[0])
+        for (const stop of demoStops) if (!advanced.stops.some((entry) => entry.id === stop.id)) advancedActions.add('stops', stop)
+      }} />}
       {section === 'funding' && <FundingSection />}
       {section === 'communications' && <CommunicationsSection />}
       {section === 'forms' && <FormsSection csv={csv} setCsv={setCsv} preview={csvPreview} formIssues={validateFormDefinition(form)} />}
@@ -140,9 +149,9 @@ function CaseSection({ households, duplicates, onAddGoal }: { households: number
   return <><div className="stats-grid compact"><Stat label="Active households" value={households} icon={<Goal />} /><Stat label="Duplicate reviews" value={duplicates} /><Stat label="Referrals due" value={2} /><Stat label="Profile reviews" value={3} icon={<Accessibility />} /></div><div className="dashboard-grid"><Card><CardHeader title="Case workflow" description="Goal-oriented, consent-aware service coordination" action={<Button onClick={onAddGoal}><Plus /> New goal</Button>} /><div className="ops-checklist">{['Confirm current consent before a referral', 'Use household aliases in narrative', 'Review dietary and accessibility needs', 'Record referral outcome and next step'].map((item) => <div key={item}><CheckCircle2 /><span>{item}</span></div>)}</div></Card><Card><CardHeader title="Data quality" description="Potential conflicts requiring human review" /><div className="ops-callout"><strong>{duplicates}</strong><span>possible duplicate pair(s)</span><p>Matches are suggestions only. A case worker must review and document any merge.</p></div></Card></div></>
 }
 
-function MobileSection({ routeIssues }: { routeIssues: number }) {
-  const capacity = manifestCapacity([], [], demoVehicles[1])
-  return <><div className="stats-grid compact"><Stat label="Active vehicles" value={demoVehicles.filter((vehicle) => vehicle.active).length} icon={<Truck />} /><Stat label="Routes today" value={demoRoutes.length} icon={<MapPinned />} /><Stat label="Planned stops" value={demoStops.length} /><Stat label="Route issues" value={routeIssues} /></div><div className="dashboard-grid"><Card><CardHeader title={demoRoutes[0].name} description={`${demoStops.length} stops · ${demoVehicles[1].name}`} /><div className="route-line">{demoStops.map((stop) => <div key={stop.id}><span>{stop.sequence}</span><div><strong>{stop.name}</strong><small>{new Date(stop.serviceStartsAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · capacity {stop.appointmentCapacity + stop.walkInCapacity}</small></div><Badge>{stop.status}</Badge></div>)}</div></Card><Card><CardHeader title="Load planning" description="Capacity and cold-chain readiness" /><Progress value={capacity.totalWeight} max={demoVehicles[1].maximumWeight} label="Vehicle weight" /><div className="ops-checklist">{['Manifest quantities trace to lots', 'Cold zones have departure readings', 'Driver training is current', 'Returned stock will be reconciled'].map((item) => <div key={item}><ClipboardCheck /><span>{item}</span></div>)}</div></Card></div></>
+function MobileSection({ route, vehicle, stops, routeIssues, onPersist }: { route: MobileRoute; vehicle: Vehicle; stops: MobileStop[]; routeIssues: number; onPersist(): void }) {
+  const capacity = manifestCapacity([], [], vehicle)
+  return <><div className="stats-grid compact"><Stat label="Vehicle" value={vehicle.name} icon={<Truck />} /><Stat label="Route status" value={route.status} icon={<MapPinned />} /><Stat label="Planned stops" value={stops.length} /><Stat label="Route issues" value={routeIssues} /></div><div className="dashboard-grid"><Card><CardHeader title={route.name} description={`${stops.length} stops · ${vehicle.name}`} action={<Button variant="secondary" onClick={onPersist}>Save route locally</Button>} /><div className="route-line">{stops.map((stop) => <div key={stop.id}><span>{stop.sequence}</span><div><strong>{stop.name}</strong><small>{new Date(stop.serviceStartsAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · capacity {stop.appointmentCapacity + stop.walkInCapacity}</small></div><Badge>{stop.status}</Badge></div>)}</div></Card><Card><CardHeader title="Load planning" description="Capacity and cold-chain readiness" /><Progress value={capacity.totalWeight} max={vehicle.maximumWeight} label="Vehicle weight" /><div className="ops-checklist">{['Manifest quantities trace to lots', 'Cold zones have departure readings', 'Driver training is current', 'Returned stock will be reconciled'].map((item) => <div key={item}><ClipboardCheck /><span>{item}</span></div>)}</div></Card></div></>
 }
 
 function FundingSection() {
