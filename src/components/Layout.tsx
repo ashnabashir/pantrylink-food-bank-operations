@@ -19,6 +19,7 @@ import {
   ContactRound,
   MapPinned,
   ShieldPlus,
+  Database,
   X,
 } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
@@ -38,6 +39,7 @@ const links = [
   { to: '/workforce-compliance', label: 'Workforce & compliance', icon: ShieldPlus },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
   { to: '/operations', label: 'Operations center', icon: PanelsTopLeft },
+  { to: '/data-governance', label: 'Data & governance', icon: Database },
   { to: '/settings', label: 'Settings & audit', icon: Settings },
 ]
 

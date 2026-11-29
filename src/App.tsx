@@ -18,6 +18,7 @@ import { SupplyWorkspace } from './pages/SupplyWorkspace'
 import { ClientDistributionWorkspace } from './pages/ClientDistributionWorkspace'
 import { MobilePartnerWorkspace } from './pages/MobilePartnerWorkspace'
 import { WorkforceComplianceWorkspace } from './pages/WorkforceComplianceWorkspace'
+import { DataGovernanceWorkspace } from './pages/DataGovernanceWorkspace'
 
 export default function App() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="workforce-compliance" element={<WorkforceComplianceWorkspace />} />
             <Route path="reports" element={<Reports />} />
             <Route path="operations" element={<OperationsCenter />} />
+            <Route path="data-governance" element={<DataGovernanceWorkspace />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
