@@ -25,12 +25,14 @@ import { usePantry } from '../data/PantryContext'
 import {
   addDays,
   buildShiftRosterCsv,
+  buildStaffingReadinessCsv,
   dayGroups,
   filterShifts,
   recommendVolunteers,
   shiftCoverage,
   shiftPhase,
   shiftStaffingReadiness,
+  summarizeStaffingReadiness,
   shiftSummary,
   shiftTimeRange,
   shiftWaitlistPosition,
@@ -289,6 +291,11 @@ export function ShiftSchedulingWorkspace() {
     setNotice('The visible schedule and roster were exported as CSV.')
   }
 
+  function exportStaffingPlan(): void {
+    downloadCsv(buildStaffingReadinessCsv(state.shifts, state.volunteers))
+    setNotice('The staffing-readiness report was exported with current eligible candidates and uncovered seats.')
+  }
+
   function shiftByDays(days: number): void {
     setWeekStart(addDays(weekStart, days * 7))
   }
@@ -328,6 +335,7 @@ export function ShiftSchedulingWorkspace() {
           <>
             <Button variant="secondary" onClick={() => setAvailabilityOpen(true)}><CalendarClock /> Volunteer availability</Button>
             <Button variant="secondary" onClick={exportSchedule}><Download /> Export roster</Button>
+            <Button variant="secondary" onClick={exportStaffingPlan}><Download /> Export staffing plan</Button>
             <Button onClick={openCreate}><CalendarPlus /> Schedule a shift</Button>
           </>
         )}
@@ -688,6 +696,7 @@ function ShiftCoverageInsights({ shifts, volunteers, onManageRoster }: {
   const active = shifts.filter((shift) => ['open', 'full', 'in-progress'].includes(shiftPhase(shift)))
   const matchedShifts = active.filter((shift) => shiftCoverage(shift, volunteers).missingSkills.length === 0).length
   const staffingReadiness = shiftStaffingReadiness(shifts, volunteers)
+  const staffingSummary = summarizeStaffingReadiness(staffingReadiness)
   const averageCoverage = active.length
     ? Math.round(active.reduce((sum, shift) => sum + shiftCoverage(shift, volunteers).coveragePercent, 0) / active.length)
     : 0
@@ -715,6 +724,10 @@ function ShiftCoverageInsights({ shifts, volunteers, onManageRoster }: {
         <div className="shift-staffing-readiness">
           <strong>Eligible candidates</strong>
           <p>Recommendations respect skill, availability, existing rosters, and time conflicts.</p>
+          <div className="shift-readiness-summary">
+            <span>{staffingSummary.eligibleAssignments} seats can be filled from the current pool</span>
+            <span>{staffingSummary.seatsWithoutCandidates} seats need additional recruitment</span>
+          </div>
           {staffingReadiness.length ? staffingReadiness.slice(0, 5).map((entry) => (
             <div className="shift-readiness-row" key={entry.shiftId}>
               <div>

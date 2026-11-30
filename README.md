@@ -10,7 +10,7 @@ All included people and organizations are fictional. The app has no authenticati
 - Donor directory, donation receipts, acknowledgment state, expected deliveries, and lifetime pound totals.
 - Household aliases, masked contact data, income/expiry eligibility calculation, dietary needs, and visit-interval safeguards.
 - Capacity-aware appointments with check-in, completion, cancellation, and no-show states.
-- Volunteer shift scheduling with skill and availability matching, candidate-readiness insights, overlap checks, roster capacity, waitlists, weekly/biweekly series, attendance, and hours approval.
+- Volunteer shift scheduling with skill and availability matching, candidate-readiness insights and CSV reports, overlap checks, roster capacity, waitlists, weekly/biweekly series, attendance, and hours approval.
 - Distribution history and a safe FEFO planning flow that refuses ineligible or too-recent visits.
 - Volunteer skills, shift coverage, hour logging, approval, and conflict-capable domain rules.
 - Inclusive date-range reports, privacy-preserving aggregate outcomes, and CSV export.

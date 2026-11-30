@@ -45,6 +45,13 @@ export interface ShiftStaffingReadiness {
   missingSkills: string[]
 }
 
+export interface StaffingReadinessSummary {
+  shiftsNeedingStaff: number
+  openSeats: number
+  eligibleAssignments: number
+  seatsWithoutCandidates: number
+}
+
 export interface ShiftAttendanceResult {
   shift: Shift
   hours: Omit<VolunteerHours, 'id'>[]
@@ -345,6 +352,21 @@ export function shiftStaffingReadiness(
     })
     .filter((entry) => entry.openSeats > 0)
     .toSorted((left, right) => left.startsAt.localeCompare(right.startsAt) || left.shiftId.localeCompare(right.shiftId))
+}
+
+export function summarizeStaffingReadiness(readiness: ShiftStaffingReadiness[]): StaffingReadinessSummary {
+  return {
+    shiftsNeedingStaff: readiness.length,
+    openSeats: readiness.reduce((total, entry) => total + entry.openSeats, 0),
+    eligibleAssignments: readiness.reduce(
+      (total, entry) => total + Math.min(entry.openSeats, entry.eligibleCandidateIds.length),
+      0,
+    ),
+    seatsWithoutCandidates: readiness.reduce(
+      (total, entry) => total + Math.max(0, entry.openSeats - entry.eligibleCandidateIds.length),
+      0,
+    ),
+  }
 }
 
 export function validateShiftEdit(
@@ -762,6 +784,38 @@ export function buildShiftRosterCsv(
         shift.notes,
       ])
     }
+  }
+  return rows.map((row) => row.map(csvCell).join(',')).join('\r\n')
+}
+
+export function buildStaffingReadinessCsv(
+  shifts: Shift[],
+  volunteers: Volunteer[],
+  now = Date.now(),
+): string {
+  const volunteerById = new Map(volunteers.map((volunteer) => [volunteer.id, volunteer]))
+  const rows = [[
+    'Shift',
+    'Start',
+    'Open seats',
+    'Eligible candidate count',
+    'Candidate names',
+    'Uncovered seats after eligible assignments',
+    'Missing skills',
+  ]]
+  for (const entry of shiftStaffingReadiness(shifts, volunteers, now)) {
+    const candidates = entry.eligibleCandidateIds
+      .map((volunteerId) => volunteerById.get(volunteerId)?.displayName ?? 'Unknown volunteer')
+    const summary = summarizeStaffingReadiness([entry])
+    rows.push([
+      entry.title,
+      entry.startsAt,
+      String(entry.openSeats),
+      String(candidates.length),
+      candidates.join('; ') || 'No eligible candidates',
+      String(summary.seatsWithoutCandidates),
+      entry.missingSkills.join('; '),
+    ])
   }
   return rows.map((row) => row.map(csvCell).join(',')).join('\r\n')
 }

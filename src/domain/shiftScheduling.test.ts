@@ -3,6 +3,7 @@ import type { Shift, Volunteer } from './types'
 import {
   assessVolunteerFit,
   buildShiftRosterCsv,
+  buildStaffingReadinessCsv,
   cancelScheduledShift,
   completeScheduledShift,
   createRecurringShifts,
@@ -16,6 +17,7 @@ import {
   shiftCoverage,
   shiftStaffingReadiness,
   shiftSummary,
+  summarizeStaffingReadiness,
   updateShiftDetails,
   validateShiftDraft,
   validateVolunteerAvailability,
@@ -203,6 +205,14 @@ describe('volunteer shift scheduling', () => {
       eligibleCandidateIds: ['qualified'],
       missingSkills: [],
     }])
+    const readiness = shiftStaffingReadiness([target], candidates, now)
+    expect(summarizeStaffingReadiness(readiness)).toEqual({
+      shiftsNeedingStaff: 1,
+      openSeats: 2,
+      eligibleAssignments: 1,
+      seatsWithoutCandidates: 1,
+    })
+    expect(buildStaffingReadinessCsv([target], candidates, now)).toContain('"1","Volunteer qualified"')
   })
 
   it('validates availability windows, unique weekdays, and explicit weekly coverage', () => {
