@@ -18,8 +18,10 @@ async function collect(directory, output = {}, insideGit = false) {
     if (!isGit && entry.isFile()
       && (entry.name === '.env' || (entry.name.startsWith('.env.') && entry.name !== '.env.example')
         || ignoredExtensions.has(entry.name.slice(entry.name.lastIndexOf('.')).toLowerCase()))) continue
-    if (entry.isDirectory()) await collect(path, output, isGit)
-    else {
+    if (entry.isDirectory()) {
+      output[`${archiveRoot}/${pathFromRoot}/`] = new Uint8Array()
+      await collect(path, output, isGit)
+    } else {
       const contents = await readFile(path)
       if (contents.length > 100 * 1024 * 1024) throw new Error(`File exceeds 100 MB: ${pathFromRoot}`)
       output[`${archiveRoot}/${pathFromRoot}`] = new Uint8Array(contents)
