@@ -125,9 +125,14 @@ export interface IntakeDocument {
   kind: IntakeDocumentKind
   state: VerificationState
   requestedOn?: ISODate
+  receivedOn?: ISODate
   verifiedOn?: ISODate
+  reviewedOn?: ISODate
+  reviewedBy?: string
   expiresOn?: ISODate
   verifierAlias?: string
+  reference?: string
+  rejectionReason?: string
   metadataOnly: boolean
   notes: string
 }

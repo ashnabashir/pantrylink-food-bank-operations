@@ -1301,7 +1301,7 @@ Test representative form interactions.
 Test empty and error states.
 Confirm no browser console errors.
 Confirm lazy-loaded route chunks resolve.
-Confirm the repository has no remote with credentials.
+Confirm the configured Git remote contains no embedded credentials.
 Confirm commit identity uses the fictional-safe email.
 Inspect commit messages for prohibited attribution trailers.
 Confirm the working tree is clean.

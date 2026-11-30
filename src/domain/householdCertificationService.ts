@@ -62,12 +62,15 @@ function documentView(evidence: CertificationEvidence, householdId: ID): IntakeD
     kind: evidence.kind,
     state: evidence.outcome === 'accepted' ? 'verified' : evidence.outcome === 'pending' ? 'requested' : evidence.outcome,
     receivedOn: evidence.receivedOn,
+    verifiedOn: evidence.reviewedOn,
     reviewedOn: evidence.reviewedOn,
     reviewedBy: evidence.reviewedBy,
+    verifierAlias: evidence.reviewedBy,
     expiresOn: evidence.expiresOn,
     metadataOnly: true,
     reference: evidence.reference,
     rejectionReason: evidence.rejectionReason,
+    notes: evidence.rejectionReason ? `${evidence.reference}: ${evidence.rejectionReason}` : evidence.reference,
   }
 }
 

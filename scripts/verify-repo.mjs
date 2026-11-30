@@ -25,10 +25,16 @@ try {
 } catch { /* missing file is already reported */ }
 
 try {
-  const remote = execFileSync('git', ['remote', '-v'], { cwd: root, encoding: 'utf8' }).trim()
-  if (remote) failures.push('Repository must not have a remote for submission')
+  const name = execFileSync('git', ['config', 'user.name'], { cwd: root, encoding: 'utf8' }).trim()
+  if (name !== 'ashnabashir') failures.push('Git commit name must match the candidate GitHub account')
   const email = execFileSync('git', ['config', 'user.email'], { cwd: root, encoding: 'utf8' }).trim()
-  if (!email.endsWith('example.invalid')) failures.push('Git commit email must end in example.invalid')
+  if (email !== '229066835+ashnabashir@users.noreply.github.com') {
+    failures.push('Git commit email must use the candidate GitHub noreply address')
+  }
+  const remote = execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: root, encoding: 'utf8' }).trim()
+  if (!/^https:\/\/github\.com\/ashnabashir\/pantrylink-food-bank-operations(?:\.git)?$/i.test(remote)) {
+    failures.push('Git origin must point to the candidate-owned PantryLink repository without embedded credentials')
+  }
   const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split(/\r?\n/)
   if (tracked.some((path) => path.startsWith('node_modules/') || path.startsWith('dist/'))) failures.push('Dependencies or build output are tracked')
 } catch {
@@ -40,5 +46,5 @@ if (failures.length) {
   failures.forEach((failure) => console.error(`- ${failure}`))
   process.exitCode = 1
 } else {
-  console.log('Repository verification passed: docs, ignores, identity, tracked files, and remotes are safe.')
+  console.log('Repository verification passed: docs, ignores, candidate identity, tracked files, and origin are safe.')
 }

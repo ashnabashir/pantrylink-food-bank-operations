@@ -254,6 +254,12 @@ tbody tr:hover { background: #fbfcfb; }
 .settings-grid form { padding: 0 20px 20px; }
 .settings-aside .card { padding-bottom: 19px; }
 .settings-aside .button { margin: 8px 20px 0; }
+.backup-tools { display: grid; gap: 8px; margin: 18px 20px; }
+.backup-tools > p { color: var(--muted); font-size: 9px; line-height: 1.5; margin: 0; }
+.backup-tools .button { margin: 0; justify-self: start; }
+.backup-tools .field { margin: 0; }
+.backup-tools input[type="file"] { max-width: 100%; font-size: 10px; }
+.backup-tools .inline-alert { margin: 0; }
 .privacy-item { display: flex; gap: 10px; margin: 0 20px 16px; }
 .privacy-item > svg { color: var(--brand); }
 .privacy-item strong { font-size: 11px; }

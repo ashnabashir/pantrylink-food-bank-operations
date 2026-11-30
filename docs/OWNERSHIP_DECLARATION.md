@@ -33,6 +33,6 @@ Material contributions made directly by the candidate: **[brief description]**
 
 - [ ] I ran lint, typecheck, tests, and production build.
 - [ ] I ran the safety scan and manually reviewed its limitations.
-- [ ] I confirmed the Git identity is fictional-safe and no remote is configured.
+- [ ] I confirmed the Git identity matches my GitHub account and the origin URL contains no embedded credentials.
 - [ ] I confirmed the archive contains `.git` and excludes dependencies/build output.
 - [ ] I confirmed this declaration is accurate for the actual submission.

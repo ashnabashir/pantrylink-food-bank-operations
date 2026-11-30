@@ -1,18 +1,58 @@
 import { useState } from 'react'
-import { Database, RotateCcw, Save, ShieldCheck } from 'lucide-react'
+import { Database, Download, RotateCcw, Save, ShieldCheck } from 'lucide-react'
 import { usePantry } from '../data/PantryContext'
 import { Badge, Button, Card, CardHeader, Field, formatDate, InlineAlert, PageHeader } from '../components/ui'
+import { createPantryBackup, parsePantryBackup } from '../domain/stateBackupService'
 
 export function SettingsPage() {
   const { state, actions } = usePantry()
   const [settings, setSettings] = useState(state.settings)
   const [saved, setSaved] = useState(false)
+  const [backupMessage, setBackupMessage] = useState('')
+  const [backupError, setBackupError] = useState(false)
 
   function submit(event: React.FormEvent) {
     event.preventDefault()
     actions.updateSettings(settings)
     setSaved(true)
     window.setTimeout(() => setSaved(false), 2500)
+  }
+
+  function downloadBackup() {
+    try {
+      const backup = createPantryBackup(state)
+      const blob = new Blob([backup], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `pantrylink-backup-${new Date().toISOString().slice(0, 10)}.json`
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+      setBackupError(false)
+      setBackupMessage('Backup downloaded. Store it somewhere private; it contains all local records.')
+    } catch (error) {
+      setBackupError(true)
+      setBackupMessage(error instanceof Error ? error.message : 'Backup could not be created.')
+    }
+  }
+
+  async function restoreBackup(event: React.ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file) return
+    try {
+      const restored = parsePantryBackup(await file.text())
+      if (!window.confirm('Replace all records in this browser with the selected backup? This cannot be undone.')) return
+      actions.restoreBackup(restored)
+      setBackupError(false)
+      setBackupMessage('Backup restored to this browser.')
+    } catch (error) {
+      setBackupError(true)
+      setBackupMessage(error instanceof Error ? error.message : 'Backup could not be restored.')
+    }
   }
 
   return (
@@ -32,7 +72,18 @@ export function SettingsPage() {
           </div><div className="dialog-actions"><Button type="submit"><Save /> Save settings</Button></div>
         </form></Card>
         <div className="settings-aside">
-          <Card><CardHeader title="Data & privacy" /><div className="privacy-item"><ShieldCheck /><div><strong>Local-only persistence</strong><p>Records stay in localStorage. There is no server, user account, or network sync.</p></div></div><div className="privacy-item"><Database /><div><strong>Fictional demo records</strong><p>Seed records use aliases, reserved example domains, and fictional 555 numbers.</p></div></div><Button variant="danger" onClick={() => { if (window.confirm('Reset all local changes to the fictional demo data?')) actions.resetDemo() }}><RotateCcw /> Reset demo data</Button></Card>
+          <Card><CardHeader title="Data & privacy" /><div className="privacy-item"><ShieldCheck /><div><strong>Local-only persistence</strong><p>Records stay in localStorage. There is no server, user account, or network sync.</p></div></div><div className="privacy-item"><Database /><div><strong>Fictional demo records</strong><p>Seed records use aliases, reserved example domains, and fictional 555 numbers.</p></div></div>
+            <div className="backup-tools">
+              <strong>Local backup</strong>
+              <p>Download a versioned copy or restore a trusted PantryLink backup. Files are unencrypted and include every record.</p>
+              {backupMessage && <InlineAlert tone={backupError ? 'danger' : 'success'}>{backupMessage}</InlineAlert>}
+              <Button variant="secondary" onClick={downloadBackup}><Download /> Download backup</Button>
+              <Field label="Restore from backup" hint="Choose a PantryLink JSON backup. Restoring replaces this browser's records.">
+                <input type="file" accept=".json,application/json" onChange={restoreBackup} />
+              </Field>
+            </div>
+            <Button variant="danger" onClick={() => { if (window.confirm('Reset all local changes to the fictional demo data?')) actions.resetDemo() }}><RotateCcw /> Reset demo data</Button>
+          </Card>
         </div>
       </div>
       <Card><CardHeader title="Audit trail" description="Newest activity first; local demo events can be reset with all data" /><div className="audit-list">

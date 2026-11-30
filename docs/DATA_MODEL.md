@@ -58,7 +58,7 @@ Audit events capture timestamp, actor label, action, entity reference, and human
 
 ## Storage and migration
 
-The local state is wrapped in `PantryState.version`. Version `1` is loaded only when expected collections exist. A real migration system would transform every prior version through ordered, tested migrations and retain a backup until the transformed state passes schema validation.
+The local state is wrapped in `PantryState.version`. Version `1` is loaded only when its collections, record fields, and settings pass validation; malformed local data falls back to the fictional seed. The Settings workspace exports a versioned JSON backup and applies the same validation before restoring it; restoring intentionally replaces the browser's current data. Backups are unencrypted and must be kept private. A real migration system would transform every prior version through ordered, tested migrations and retain a backup until the transformed state passes schema validation.
 
 Dates use `YYYY-MM-DD` for policy/calendar facts and ISO timestamps for instants. Date-only calculations are normalized to UTC midnight to avoid daylight-saving shifts. UI display uses the browser locale; production should consistently use the pantry-configured timezone.
 

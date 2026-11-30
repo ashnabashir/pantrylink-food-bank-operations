@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "loc": "node scripts/count-loc.mjs",
     "scan": "node scripts/scan-safety.mjs",
-    "verify": "node scripts/verify-repo.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build && npm run scan && node scripts/verify-repo.mjs",
     "zip": "node scripts/zip-project.mjs"
   },
   "dependencies": {

@@ -43,7 +43,8 @@ export interface AllocationReconciliation {
 export function validatePartnerRequest(request: PartnerRequest, agency: AgencyProfile | undefined, item: FoodItem | undefined): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   if (!agency?.active) issues.push({ field: 'agencyId', message: 'Partner agency is not active.' })
-  if (!item?.active) issues.push({ field: 'itemId', message: 'Requested item is not active.' })
+  if (!item) issues.push({ field: 'itemId', message: 'Requested item does not exist.' })
+  else if (item.id !== request.itemId) issues.push({ field: 'itemId', message: 'Requested item does not match the supplied catalog item.' })
   if (!Number.isInteger(request.requested) || request.requested < 1) issues.push({ field: 'requested', message: 'Requested quantity must be a positive integer.' })
   if (request.onHand < 0 || request.householdsForecast < 0) issues.push({ field: 'forecast', message: 'On-hand and forecast values cannot be negative.' })
   if (request.priorityScore < 0 || request.priorityScore > 10) issues.push({ field: 'priorityScore', message: 'Priority score must be between zero and ten.' })

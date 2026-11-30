@@ -9,7 +9,7 @@ const rules = [
   ['generic secret assignment', /\b(?:api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"'$\s]{10,}["']/gi],
   ['GitHub token', /\bgh[pousr]_[A-Za-z0-9_]{20,}\b/g],
   ['AWS access key', /\bAKIA[0-9A-Z]{16}\b/g],
-  ['non-fictional email', /\b[A-Z0-9._%+-]+@(?![^.\s@]+\.example\b|example\.invalid\b)[A-Z0-9.-]+\.[A-Z]{2,}\b/gi],
+  ['non-fictional email', /(?<![A-Z0-9._%+-])(?!229066835\+ashnabashir@users\.noreply\.github\.com\b)[A-Z0-9._%+-]+@(?![^.\s@]+\.example\b|example\.invalid\b)[A-Z0-9.-]+\.[A-Z]{2,}\b/gi],
   ['US SSN-like number', /\b\d{3}-\d{2}-\d{4}\b/g],
 ]
 

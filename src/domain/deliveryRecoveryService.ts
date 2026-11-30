@@ -100,17 +100,16 @@ export function openRecoveryCase(
   owner: string,
 ): RecoveryCase {
   if (stop.routeId !== route.id || attempt.stopId !== stop.id || attempt.state !== 'failed') throw new Error('Recovery requires a failed attempt on this route and stop.')
-  const returned = attempt.failureReason === 'unsafe-location' || stop.storageZones.some((zone) => zone !== 'ambient')
   const recovery: FailedDeliveryRecovery = {
     id: `recovery-${attempt.id}`,
     attemptId: attempt.id,
     stopId: stop.id,
     openedAt: attempt.completedAt ?? new Date().toISOString(),
     openedBy: owner,
-    foodRecovered: returned,
-    stockDisposition: returned ? 'quarantine' : 'return-to-stock',
-    householdContactAllowed: attempt.contactAttempted,
-    nextAction: 'dispatcher-review',
+    foodRecovered: false,
+    stockDisposition: 'pending',
+    householdContactAllowed: false,
+    nextAction: 'case-review',
     assignedTo: owner,
     resolution: '',
   }

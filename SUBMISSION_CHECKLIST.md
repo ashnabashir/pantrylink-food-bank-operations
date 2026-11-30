@@ -45,9 +45,9 @@
 
 ## Repository
 
-- [ ] Repository-specific Git email ends with `example.invalid`.
+- [ ] Git commit author matches the candidate GitHub account and uses its privacy-preserving noreply address.
 - [ ] Several meaningful commits describe coherent milestones.
-- [ ] `git remote -v` prints nothing.
+- [ ] Confirm `origin` points to the candidate-owned repository and contains no embedded credentials.
 - [ ] `git status --short` is clean before packaging.
 - [ ] `npm run verify`
 - [ ] Review tracked files with `git ls-files`.

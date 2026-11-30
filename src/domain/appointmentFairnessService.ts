@@ -153,7 +153,7 @@ export function expireWaitlistOffers(offers: WaitlistOffer[], now = new Date()):
 export function reconcileWaitlistEntries(entries: WaitlistEntry[], requests: FairnessRequest[]): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   for (const entry of entries) {
-    if (!requests.some((request) => request.householdId === entry.householdId)) issues.push({ field: entry.id, message: 'Waitlist entry has no active request.' })
+    if (!requests.some((request) => request.householdId === entry.request.householdId)) issues.push({ field: entry.id, message: 'Waitlist entry has no active request.' })
   }
   if (new Set(entries.map((entry) => entry.id)).size !== entries.length) issues.push({ field: 'waitlist', message: 'Waitlist identifiers must be unique.' })
   return issues

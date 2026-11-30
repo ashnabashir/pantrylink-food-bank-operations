@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { PropsWithChildren } from 'react'
 import { createSeedState } from './seed'
 import { applyAllocations, householdEligibility, validateHousehold, validateHours, validateLot } from '../domain/rules'
+import { validateBackupState } from '../domain/stateBackupService'
 import type {
   Appointment,
   AuditEvent,
@@ -27,9 +28,7 @@ function loadState(): PantryState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return createSeedState()
-    const parsed = JSON.parse(raw) as PantryState
-    if (parsed.version !== 1 || !Array.isArray(parsed.lots)) throw new Error('Unsupported data')
-    return parsed
+    return validateBackupState(JSON.parse(raw))
   } catch {
     return createSeedState()
   }
@@ -54,6 +53,7 @@ interface PantryActions {
   approveHours(id: string): void
   consumeInventory(allocations: InventoryAllocation[]): void
   updateSettings(settings: Settings): void
+  restoreBackup(state: PantryState): void
   resetDemo(): void
 }
 
@@ -220,6 +220,12 @@ export function PantryProvider({ children }: PropsWithChildren) {
         settings,
         audit: [audit('SETTINGS_UPDATED', 'settings', 'global', 'Updated pantry configuration.'), ...current.audit],
       }))
+    },
+    restoreBackup(backup) {
+      setState({
+        ...backup,
+        audit: [audit('BACKUP_RESTORED', 'workspace', 'backup', 'Restored workspace from a local backup.'), ...backup.audit],
+      })
     },
     resetDemo() {
       const fresh = createSeedState()

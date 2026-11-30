@@ -75,7 +75,8 @@ export function applyExcursionAssessment(lots: InventoryLot[], excursion: Temper
   if (assessment.decision === 'hold') return applyExcursionHold(lots, excursion)
   return lots.map((lot) => !assessment.affectedLotIds.includes(lot.id) ? lot : {
     ...lot,
-    status: assessment.decision === 'dispose' ? 'disposed' as const : 'available' as const,
+    status: assessment.decision === 'dispose' ? 'depleted' as const : 'available' as const,
+    quantityAvailable: assessment.decision === 'dispose' ? 0 : lot.quantityAvailable,
     notes: `${lot.notes} Excursion ${excursion.id}: ${assessment.decision}; ${assessment.rationale}`.trim(),
   })
 }

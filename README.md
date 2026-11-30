@@ -13,7 +13,7 @@ All included people and organizations are fictional. The app has no authenticati
 - Distribution history and a safe FEFO planning flow that refuses ineligible or too-recent visits.
 - Volunteer skills, shift coverage, hour logging, approval, and conflict-capable domain rules.
 - Inclusive date-range reports, privacy-preserving aggregate outcomes, and CSV export.
-- Local audit trail, configurable guardrails, deterministic demo reset, empty/error/loading patterns, responsive navigation, keyboard focus, and reduced-motion support.
+- Versioned local backup download and validated restore, plus a local audit trail, configurable guardrails, deterministic demo reset, empty/error/loading patterns, responsive navigation, keyboard focus, and reduced-motion support.
 
 ## Quick start
 
@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints. Data persists to browser `localStorage` under `pantrylink.state.v1`. Use **Settings & audit → Reset demo data** to restore the fictional seed.
+Open the URL Vite prints. Data persists to browser `localStorage` under `pantrylink.state.v1`. Use **Settings & audit** to download a versioned JSON backup, restore a trusted backup, or reset the fictional seed. Backup files contain all browser records and are not encrypted; store them privately.
 
 ## Quality commands
 
@@ -59,8 +59,8 @@ This is a portfolio/demo application, not a production case-management system. B
 
 ## Repository safety
 
-- No remote is configured.
-- The repository-specific Git email ends in `example.invalid`.
+- The GitHub `origin` points to the candidate-owned PantryLink repository and contains no embedded credentials.
+- Commits use the candidate's GitHub username and privacy-preserving noreply address.
 - `node_modules`, `dist`, coverage, archives, logs, and local environment files are ignored.
 - The safety scanner detects common credential formats, private keys, SSN-like values, and non-fictional emails.
 - Submission checks are documented in [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md).

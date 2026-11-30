@@ -176,6 +176,7 @@ export interface ComplaintCase {
   anonymous: boolean
   language: string
   interpreterNeeded: boolean
+  communicationPreference?: 'email' | 'sms' | 'letter' | 'phone' | 'in-person' | 'none'
   summary: string
   immediateSafetyConcern: boolean
   privacyConcern: boolean

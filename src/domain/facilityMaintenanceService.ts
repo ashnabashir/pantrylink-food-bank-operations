@@ -34,7 +34,7 @@ export interface AssetDowntime {
 }
 
 export interface MaintenanceBoard {
-  dueAssets: EquipmentAsset[]
+  dueAssets: Array<{ asset: EquipmentAsset; days: number; overdue: boolean }>
   overdueOrders: MaintenanceWorkOrder[]
   outOfServiceAssets: EquipmentAsset[]
   estimatedOpenCost: number

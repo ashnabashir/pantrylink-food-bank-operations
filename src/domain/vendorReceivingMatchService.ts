@@ -81,7 +81,7 @@ export function reviewVendorInvoice(
   receipts: PurchaseReceipt[],
   tolerance = { quantity: 0, price: 0.01, total: 0.01 },
 ): InvoiceReview {
-  const match = threeWayMatch(invoice, order, summarizeReceipts(receipts), [], tolerance)
+  const match = threeWayMatch(invoice, order, summarizeReceipts(receipts), [], tolerance.price * 100)
   return {
     id: `review-${invoice.id}`,
     invoiceId: invoice.id,
