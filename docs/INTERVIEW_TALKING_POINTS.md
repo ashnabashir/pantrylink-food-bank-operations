@@ -17,6 +17,7 @@
 - When a roster seat opens, the scheduler promotes the first waitlisted volunteer who still meets the shift requirements. Attendance-created hours remain pending review.
 - Coordinators can create bounded weekly or biweekly shift series; each dated occurrence remains independently rostered, cancellable, and auditable.
 - Optional volunteer availability windows and date-specific exceptions are checked before signup and again before automatic waitlist promotion. Legacy volunteers without a configured schedule remain eligible under the existing skill/conflict rules.
+- The staffing-readiness panel lists near-term shifts and counts only unassigned active volunteers who currently pass skill, availability, and overlap checks, with a direct route into roster assignment.
 
 ## Quality and safety
 

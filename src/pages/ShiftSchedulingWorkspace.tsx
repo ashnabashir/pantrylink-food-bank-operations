@@ -30,6 +30,7 @@ import {
   recommendVolunteers,
   shiftCoverage,
   shiftPhase,
+  shiftStaffingReadiness,
   shiftSummary,
   shiftTimeRange,
   shiftWaitlistPosition,
@@ -376,7 +377,14 @@ export function ShiftSchedulingWorkspace() {
         </div>
       </div>
 
-      <ShiftCoverageInsights shifts={state.shifts} volunteers={state.volunteers} />
+      <ShiftCoverageInsights
+        shifts={state.shifts}
+        volunteers={state.volunteers}
+        onManageRoster={(shiftId) => {
+          const shift = state.shifts.find((entry) => entry.id === shiftId)
+          if (shift) openRoster(shift)
+        }}
+      />
 
       <section className="shift-calendar" aria-label="Volunteer shifts">
         {groupedShifts.length === 0 ? (
@@ -656,9 +664,10 @@ function VolunteerAvailabilityDialog({ volunteers, onClose, onSave }: {
   )
 }
 
-function ShiftCoverageInsights({ shifts, volunteers }: {
+function ShiftCoverageInsights({ shifts, volunteers, onManageRoster }: {
   shifts: Shift[]
   volunteers: ReturnType<typeof usePantry>['state']['volunteers']
+  onManageRoster(shiftId: ID): void
 }) {
   const requirements = useMemo(() => {
     const counts = new Map<string, { label: string; required: number; covered: number }>()
@@ -678,6 +687,7 @@ function ShiftCoverageInsights({ shifts, volunteers }: {
   }, [shifts, volunteers])
   const active = shifts.filter((shift) => ['open', 'full', 'in-progress'].includes(shiftPhase(shift)))
   const matchedShifts = active.filter((shift) => shiftCoverage(shift, volunteers).missingSkills.length === 0).length
+  const staffingReadiness = shiftStaffingReadiness(shifts, volunteers)
   const averageCoverage = active.length
     ? Math.round(active.reduce((sum, shift) => sum + shiftCoverage(shift, volunteers).coveragePercent, 0) / active.length)
     : 0
@@ -701,6 +711,22 @@ function ShiftCoverageInsights({ shifts, volunteers }: {
               <span className={entry.gap ? 'gap-count' : 'covered-count'}>{entry.covered}/{entry.required}{entry.gap ? ` · ${entry.gap} gap` : ' · covered'}</span>
             </div>
           )) : <p>No active shift skill requirements. Add skills when scheduling a shift.</p>}
+        </div>
+        <div className="shift-staffing-readiness">
+          <strong>Eligible candidates</strong>
+          <p>Recommendations respect skill, availability, existing rosters, and time conflicts.</p>
+          {staffingReadiness.length ? staffingReadiness.slice(0, 5).map((entry) => (
+            <div className="shift-readiness-row" key={entry.shiftId}>
+              <div>
+                <strong>{entry.title}</strong>
+                <span>{formatDate(entry.startsAt, true)} · {entry.openSeats} open · {entry.eligibleCandidateIds.length} eligible</span>
+                {entry.missingSkills.length > 0 && <span className="shift-readiness-gap">Needs: {entry.missingSkills.join(', ')}</span>}
+              </div>
+              <Button variant="ghost" aria-label={`Manage roster for ${entry.title}`} onClick={() => onManageRoster(entry.shiftId)}>
+                <UsersRound /> Assign
+              </Button>
+            </div>
+          )) : <p>No upcoming shifts need staffing. New shifts will appear here with eligible candidates.</p>}
         </div>
       </div>
     </Card>

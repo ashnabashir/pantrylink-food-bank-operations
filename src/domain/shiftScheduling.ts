@@ -36,6 +36,15 @@ export interface ShiftCoverage {
   phase: ShiftPhase
 }
 
+export interface ShiftStaffingReadiness {
+  shiftId: ID
+  title: string
+  startsAt: string
+  openSeats: number
+  eligibleCandidateIds: ID[]
+  missingSkills: string[]
+}
+
 export interface ShiftAttendanceResult {
   shift: Shift
   hours: Omit<VolunteerHours, 'id'>[]
@@ -303,6 +312,39 @@ export function recommendVolunteers(
       || Number(activeIds.has(right.volunteerId)) - Number(activeIds.has(left.volunteerId))
       || right.score - left.score
       || left.volunteerId.localeCompare(right.volunteerId))
+}
+
+export function shiftStaffingReadiness(
+  shifts: Shift[],
+  volunteers: Volunteer[],
+  now = Date.now(),
+): ShiftStaffingReadiness[] {
+  return shifts
+    .filter((shift) => shiftPhase(shift, now) === 'open')
+    .map((shift) => {
+      const currentRoster = new Set([
+        ...shift.volunteerIds,
+        ...(shift.waitlistVolunteerIds ?? []),
+      ])
+      const eligibleCandidateIds = recommendVolunteers(
+        asShiftDraft(shift),
+        shifts,
+        volunteers,
+        { excludeShiftId: shift.id, now },
+      )
+        .filter((fit) => fit.eligible && !currentRoster.has(fit.volunteerId))
+        .map((fit) => fit.volunteerId)
+      return {
+        shiftId: shift.id,
+        title: shift.title,
+        startsAt: shift.startsAt,
+        openSeats: Math.max(0, shift.capacity - shift.volunteerIds.length),
+        eligibleCandidateIds,
+        missingSkills: shiftCoverage(shift, volunteers, now).missingSkills,
+      }
+    })
+    .filter((entry) => entry.openSeats > 0)
+    .toSorted((left, right) => left.startsAt.localeCompare(right.startsAt) || left.shiftId.localeCompare(right.shiftId))
 }
 
 export function validateShiftEdit(

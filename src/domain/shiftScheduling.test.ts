@@ -14,6 +14,7 @@ import {
   recordShiftAttendance,
   reopenCancelledShift,
   shiftCoverage,
+  shiftStaffingReadiness,
   shiftSummary,
   updateShiftDetails,
   validateShiftDraft,
@@ -171,6 +172,37 @@ describe('volunteer shift scheduling', () => {
       availability: { ...available, unavailableDates: ['2026-12-07'] },
     }, monday, [], { now }).reasons).toContain('Unavailable on 2026-12-07.')
     expect(assessVolunteerFit(volunteer('legacy-volunteer'), monday, [], { now }).eligible).toBe(true)
+  })
+
+  it('reports upcoming open shifts with only eligible, not-yet-rostered candidates', () => {
+    const target = shift({
+      id: 'target',
+      startsAt: '2026-12-07T09:00:00.000Z',
+      endsAt: '2026-12-07T12:00:00.000Z',
+      capacity: 3,
+      volunteerIds: ['assigned'],
+      waitlistVolunteerIds: ['waiting'],
+      requiredSkills: ['Inventory', 'Food safety'],
+    })
+    const alreadyStarted = shift({
+      id: 'started',
+      startsAt: '2026-12-01T11:00:00.000Z',
+      endsAt: '2026-12-01T13:00:00.000Z',
+    })
+    const candidates = [
+      volunteer('assigned', ['Inventory', 'Food safety']),
+      volunteer('waiting', ['Inventory', 'Food safety']),
+      volunteer('qualified', ['Inventory', 'Food safety']),
+      volunteer('partial', ['Inventory']),
+    ]
+    expect(shiftStaffingReadiness([target, alreadyStarted], candidates, now)).toEqual([{
+      shiftId: 'target',
+      title: 'Produce receiving',
+      startsAt: '2026-12-07T09:00:00.000Z',
+      openSeats: 2,
+      eligibleCandidateIds: ['qualified'],
+      missingSkills: [],
+    }])
   })
 
   it('validates availability windows, unique weekdays, and explicit weekly coverage', () => {

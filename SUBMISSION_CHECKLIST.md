@@ -12,6 +12,7 @@
 - [ ] Attendance cannot be recorded before the shift starts; completed attendance creates pending, not automatically approved, volunteer hours.
 - [ ] Recurring shifts are bounded to 2–12 dated weekly/biweekly occurrences and remain independently rostered.
 - [ ] Configured weekly volunteer availability and date exceptions affect recommendations, signups, and waitlist promotions; legacy volunteers without availability retain the previous behavior.
+- [ ] Staffing-readiness recommendations exclude inactive, already-rostered, unavailable, under-skilled, and overlapping volunteers.
 - [ ] Date-range reports and CSV export work.
 - [ ] Settings persist after refresh and reset restores fictional seed data.
 - [ ] Unknown routes show a recovery link.
