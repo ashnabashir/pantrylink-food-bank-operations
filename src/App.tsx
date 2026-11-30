@@ -11,6 +11,7 @@ const Households = lazy(() => import('./pages/Households').then((module) => ({ d
 const Distributions = lazy(() => import('./pages/Distributions').then((module) => ({ default: module.Distributions })))
 const Appointments = lazy(() => import('./pages/Appointments').then((module) => ({ default: module.Appointments })))
 const Volunteers = lazy(() => import('./pages/Volunteers').then((module) => ({ default: module.Volunteers })))
+const ShiftSchedulingWorkspace = lazy(() => import('./pages/ShiftSchedulingWorkspace').then((module) => ({ default: module.ShiftSchedulingWorkspace })))
 const Reports = lazy(() => import('./pages/Reports').then((module) => ({ default: module.Reports })))
 const SettingsPage = lazy(() => import('./pages/Settings').then((module) => ({ default: module.SettingsPage })))
 const NotFound = lazy(() => import('./pages/NotFound').then((module) => ({ default: module.NotFound })))
@@ -46,6 +47,7 @@ export default function App() {
             <Route path="distributions" element={<Distributions />} />
             <Route path="appointments" element={<Appointments />} />
             <Route path="volunteers" element={<Volunteers />} />
+            <Route path="shift-scheduling" element={<ShiftSchedulingWorkspace />} />
             <Route path="workforce-compliance" element={<WorkforceComplianceWorkspace />} />
             <Route path="reports" element={<Reports />} />
             <Route path="operations" element={<OperationsCenter />} />

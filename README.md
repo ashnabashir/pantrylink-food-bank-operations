@@ -10,6 +10,7 @@ All included people and organizations are fictional. The app has no authenticati
 - Donor directory, donation receipts, acknowledgment state, expected deliveries, and lifetime pound totals.
 - Household aliases, masked contact data, income/expiry eligibility calculation, dietary needs, and visit-interval safeguards.
 - Capacity-aware appointments with check-in, completion, cancellation, and no-show states.
+- Volunteer shift scheduling with skill and availability matching, overlap checks, roster capacity, waitlists, weekly/biweekly series, attendance, and hours approval.
 - Distribution history and a safe FEFO planning flow that refuses ineligible or too-recent visits.
 - Volunteer skills, shift coverage, hour logging, approval, and conflict-capable domain rules.
 - Inclusive date-range reports, privacy-preserving aggregate outcomes, and CSV export.
@@ -47,7 +48,7 @@ The app is deliberately dependency-light:
 
 - React and React Router provide UI composition and routing.
 - `PantryContext` is the application service/repository boundary and owns local persistence plus audited mutations.
-- `src/domain/rules.ts` contains pure business logic. FEFO, eligibility, appointment capacity, scheduling conflicts, validation, and report aggregation are independently testable.
+- `src/domain/rules.ts` and `src/domain/shiftScheduling.ts` contain pure business logic. FEFO, eligibility, appointment capacity, volunteer skills, shift conflicts, waitlist promotion, attendance, validation, and report aggregation are independently testable.
 - Pages consume typed state and actions; shared primitives keep accessibility and visuals coherent.
 - The seed factory creates date-relative fictional records so expiry and appointment demonstrations remain meaningful.
 

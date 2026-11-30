@@ -36,7 +36,7 @@ An immutable-style service record containing the household size at service time,
 
 ### Volunteer, Shift, and VolunteerHours
 
-Volunteers contain contact placeholders and skill tags. Shifts track time, capacity, required skills, and assignments. Hours may reference a shift but can also describe unscheduled service; approval gates reporting.
+Volunteers contain contact placeholders, skill tags, and optional weekly availability windows with date-specific exceptions. Shifts track time, capacity, required skills, assignments, an ordered waitlist, per-volunteer attendance, and optional recurring-series position metadata. Shift signup checks active status, skills, availability, and overlapping assignments. Hours may reference a shift but can also describe unscheduled service; attendance-generated shift hours remain unapproved until a reviewer approves them.
 
 ### AuditEvent and Settings
 
@@ -53,6 +53,10 @@ Audit events capture timestamp, actor label, action, entity reference, and human
 - Distribution 1—many DistributionLine
 - InventoryLot 1—many DistributionLine
 - Volunteer many—many Shift
+- Volunteer 1—many optional weekly availability windows and unavailable dates
+- Shift 1—many waitlisted volunteer references, held in queue order
+- Shift 1—many attendance states, one per assigned volunteer
+- Recurring Shift series 1—many independently rostered Shift occurrences
 - Volunteer 1—many VolunteerHours
 - Shift 0/1—many VolunteerHours
 

@@ -29,12 +29,18 @@ for (const file of await files(root)) {
 }
 counts.sort((a, b) => b.substantive - a.substantive)
 const total = counts.reduce((sum, entry) => sum + entry.substantive, 0)
-const source = counts.filter((entry) => entry.file.startsWith(`src${process.platform === 'win32' ? '\\' : '/'}`))
+const sourceFiles = counts.filter((entry) => entry.file.startsWith(`src${process.platform === 'win32' ? '\\' : '/'}`))
+const source = sourceFiles.reduce((sum, entry) => sum + entry.substantive, 0)
+const productSource = sourceFiles
+  .filter((entry) => !/(?:^|[\\/])(?:seed|fixtures?)(?:[\\/.]|$)/i.test(entry.file)
+    && !/[\\/](?:generated|fixtures?)[\\/]/i.test(entry.file)
+    && !/[\\/][^\\/]*\.(?:test|spec)\.[^\\/]+$/i.test(entry.file))
   .reduce((sum, entry) => sum + entry.substantive, 0)
 
 console.log('First-party substantive LOC (blank/comment-only lines excluded)')
 console.log(`Total: ${total}`)
-console.log(`Application source: ${source}`)
+console.log(`Application source (includes tests and seed): ${source}`)
+console.log(`Product source (tests, fixtures, and seed excluded): ${productSource}`)
 console.log(`Files: ${counts.length}`)
 console.log('\nLargest files:')
 for (const entry of counts.slice(0, 12)) console.log(`${String(entry.substantive).padStart(5)}  ${entry.file}`)

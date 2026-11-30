@@ -64,6 +64,7 @@ export function validateBackupState(value: unknown): PantryState {
       continue
     }
     const identifiers = new Set<string>()
+    const shiftSeries = new Map<string, { length: number; positions: Set<number> }>()
     records.forEach((record, index) => {
       const label = `${name}[${index}]`
       issues.push(...validateRecord(record, schema, label))
@@ -73,6 +74,120 @@ export function validateBackupState(value: unknown): PantryState {
       for (const field of stringArrayFields[name] ?? []) {
         const values = record[field]
         if (Array.isArray(values) && values.some((entry) => typeof entry !== 'string')) issues.push({ field: `${label}.${field}`, message: `${label}.${field} must contain only strings.` })
+      }
+      if (name === 'shifts' && isRecord(record)) {
+        const waitlist = record.waitlistVolunteerIds
+        if (waitlist !== undefined && (!Array.isArray(waitlist) || waitlist.some((entry) => typeof entry !== 'string'))) {
+          issues.push({ field: `${label}.waitlistVolunteerIds`, message: 'Shift waitlist must contain volunteer identifiers.' })
+        }
+        if (Array.isArray(waitlist) && new Set(waitlist).size !== waitlist.length) {
+          issues.push({ field: `${label}.waitlistVolunteerIds`, message: 'A volunteer can appear only once on a shift waitlist.' })
+        }
+        const assigned = record.volunteerIds
+        if (Array.isArray(assigned) && Array.isArray(waitlist)
+          && assigned.some((volunteerId) => waitlist.includes(volunteerId))) {
+          issues.push({ field: label, message: 'A volunteer cannot be both assigned and waitlisted for a shift.' })
+        }
+        const attendance = record.attendance
+        if (attendance !== undefined && !isRecord(attendance)) {
+          issues.push({ field: `${label}.attendance`, message: 'Shift attendance must be an object.' })
+        } else if (isRecord(attendance)) {
+          for (const [volunteerId, status] of Object.entries(attendance)) {
+            if (typeof status !== 'string' || !['expected', 'attended', 'no-show'].includes(status)) {
+              issues.push({ field: `${label}.attendance.${volunteerId}`, message: 'Attendance status is not supported.' })
+            }
+            if (Array.isArray(assigned) && !assigned.includes(volunteerId)) {
+              issues.push({ field: `${label}.attendance.${volunteerId}`, message: 'Attendance can only be recorded for an assigned volunteer.' })
+            }
+          }
+        }
+        if (record.status !== undefined
+          && (typeof record.status !== 'string' || !['open', 'completed', 'cancelled'].includes(record.status))) {
+          issues.push({ field: `${label}.status`, message: 'Shift status is not supported.' })
+        }
+        const seriesFields = ['seriesId', 'seriesOccurrence', 'seriesLength'] as const
+        if (record.seriesId !== undefined && (typeof record.seriesId !== 'string' || !record.seriesId.trim())) {
+          issues.push({ field: `${label}.seriesId`, message: 'Shift series identifier must be a non-empty string.' })
+        }
+        for (const field of ['seriesOccurrence', 'seriesLength'] as const) {
+          if (record[field] !== undefined && (!Number.isInteger(record[field]) || Number(record[field]) < 1 || Number(record[field]) > 12)) {
+            issues.push({ field: `${label}.${field}`, message: 'Shift series position must be a whole number from 1 to 12.' })
+          }
+        }
+        if (seriesFields.some((field) => record[field] !== undefined)
+          && seriesFields.some((field) => record[field] === undefined)) {
+          issues.push({ field: label, message: 'Recurring shift metadata must include its identifier, position, and series length.' })
+        }
+        if (typeof record.seriesOccurrence === 'number' && typeof record.seriesLength === 'number'
+          && record.seriesOccurrence > record.seriesLength) {
+          issues.push({ field: `${label}.seriesOccurrence`, message: 'Shift series position cannot exceed its series length.' })
+        }
+        if (typeof record.seriesId === 'string'
+          && Number.isInteger(record.seriesOccurrence)
+          && Number.isInteger(record.seriesLength)) {
+          const current = shiftSeries.get(record.seriesId)
+          if (!current) {
+            shiftSeries.set(record.seriesId, {
+              length: Number(record.seriesLength),
+              positions: new Set([Number(record.seriesOccurrence)]),
+            })
+          } else {
+            if (current.length !== record.seriesLength) {
+              issues.push({ field: `${label}.seriesLength`, message: 'All shifts in a series must declare the same length.' })
+            }
+            if (current.positions.has(Number(record.seriesOccurrence))) {
+              issues.push({ field: `${label}.seriesOccurrence`, message: 'A series cannot contain duplicate occurrence positions.' })
+            }
+            current.positions.add(Number(record.seriesOccurrence))
+          }
+        }
+      }
+      if (name === 'volunteers' && isRecord(record) && record.availability !== undefined) {
+        const availability = record.availability
+        if (!isRecord(availability)) {
+          issues.push({ field: `${label}.availability`, message: 'Volunteer availability must be an object.' })
+        } else {
+          if (typeof availability.mode !== 'string' || !['weekly', 'unrestricted'].includes(availability.mode)) {
+            issues.push({ field: `${label}.availability.mode`, message: 'Volunteer availability mode is not supported.' })
+          }
+          if (!Array.isArray(availability.weeklyWindows)) {
+            issues.push({ field: `${label}.availability.weeklyWindows`, message: 'Weekly availability must be an array.' })
+          } else {
+            if (availability.weeklyWindows.length > 7) {
+              issues.push({ field: `${label}.availability.weeklyWindows`, message: 'At most seven weekly availability windows are allowed.' })
+            }
+            if (availability.mode === 'weekly' && availability.weeklyWindows.length === 0) {
+              issues.push({ field: `${label}.availability.weeklyWindows`, message: 'Add at least one weekly availability window.' })
+            }
+            const weekdays = new Set<number>()
+            availability.weeklyWindows.forEach((window, windowIndex) => {
+              const windowLabel = `${label}.availability.weeklyWindows[${windowIndex}]`
+              if (!isRecord(window)) {
+                issues.push({ field: windowLabel, message: 'Availability window must be an object.' })
+                return
+              }
+              if (!Number.isInteger(window.weekday) || Number(window.weekday) < 0 || Number(window.weekday) > 6) {
+                issues.push({ field: `${windowLabel}.weekday`, message: 'Availability weekday must be between Sunday and Saturday.' })
+              }
+              if (weekdays.has(Number(window.weekday))) {
+                issues.push({ field: `${windowLabel}.weekday`, message: 'Only one weekly time window can be set for each day.' })
+              }
+              weekdays.add(Number(window.weekday))
+              if (typeof window.startsAt !== 'string' || typeof window.endsAt !== 'string'
+                || !/^([01]\d|2[0-3]):[0-5]\d$/.test(window.startsAt)
+                || !/^([01]\d|2[0-3]):[0-5]\d$/.test(window.endsAt)
+                || window.endsAt <= window.startsAt) {
+                issues.push({ field: windowLabel, message: 'Availability windows must use valid times and end after they start.' })
+              }
+            })
+          }
+          if (!Array.isArray(availability.unavailableDates)
+            || availability.unavailableDates.some((date) => typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date))) {
+            issues.push({ field: `${label}.availability.unavailableDates`, message: 'Unavailable dates must use YYYY-MM-DD format.' })
+          } else if (new Set(availability.unavailableDates).size !== availability.unavailableDates.length) {
+            issues.push({ field: `${label}.availability.unavailableDates`, message: 'Unavailable dates must be unique.' })
+          }
+        }
       }
       for (const [field, nestedSchema] of Object.entries(nestedRecordFields[name] ?? {})) {
         const values = record[field]
@@ -90,6 +205,13 @@ export function validateBackupState(value: unknown): PantryState {
         })
       }
     })
+    if (name === 'shifts') {
+      for (const [seriesId, series] of shiftSeries) {
+        if (series.positions.size !== series.length) {
+          issues.push({ field: `shifts.${seriesId}`, message: 'Recurring shift series is incomplete.' })
+        }
+      }
+    }
   }
 
   const settings = value.settings

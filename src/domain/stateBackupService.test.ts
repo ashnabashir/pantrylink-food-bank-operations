@@ -66,6 +66,57 @@ describe('local workspace backups', () => {
     expect(() => validateBackupState(state)).toThrow('Dietary needs must contain only strings')
   })
 
+  it('accepts complete recurring shift metadata and rejects incomplete or inconsistent series', () => {
+    const state = createSeedState()
+    const base = {
+      id: 'series-shift',
+      title: 'Produce receiving',
+      startsAt: '2026-12-03T09:00:00.000Z',
+      endsAt: '2026-12-03T12:00:00.000Z',
+      capacity: 4,
+      volunteerIds: [],
+      waitlistVolunteerIds: [],
+      attendance: {},
+      status: 'open' as const,
+      requiredSkills: ['Inventory'],
+      notes: '',
+      seriesId: 'series-weekly',
+      seriesLength: 2,
+    }
+    state.shifts = [
+      { ...base, seriesOccurrence: 1 },
+      { ...base, id: 'series-shift-two', seriesOccurrence: 2 },
+    ]
+    expect(validateBackupState(state).shifts).toHaveLength(2)
+    expect(() => validateBackupState({ ...state, shifts: state.shifts.slice(0, 1) }))
+      .toThrow('Recurring shift series is incomplete')
+    expect(() => validateBackupState({
+      ...state,
+      shifts: state.shifts.map((shift) => ({ ...shift, seriesOccurrence: 1 })),
+    })).toThrow('duplicate occurrence positions')
+  })
+
+  it('validates volunteer availability while preserving older records without it', () => {
+    const state = createSeedState()
+    state.volunteers[0].availability = {
+      mode: 'weekly',
+      weeklyWindows: [{ weekday: 2, startsAt: '08:00', endsAt: '12:00' }],
+      unavailableDates: ['2026-12-10'],
+    }
+    expect(validateBackupState(state).volunteers[0].availability).toEqual(state.volunteers[0].availability)
+    expect(() => validateBackupState({
+      ...state,
+      volunteers: [{
+        ...state.volunteers[0],
+        availability: {
+          mode: 'weekly',
+          weeklyWindows: [{ weekday: 2, startsAt: '13:00', endsAt: '12:00' }],
+          unavailableDates: [],
+        },
+      }],
+    })).toThrow('Availability windows must use valid times')
+  })
+
   it('refuses to create a backup from malformed state', () => {
     const state = createSeedState()
     state.lots = [] as typeof state.lots

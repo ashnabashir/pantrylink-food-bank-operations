@@ -13,12 +13,18 @@
 - Seed dates are relative to today. This avoids a common portfolio bug where all expiry alerts become stale months after submission.
 - FEFO sorting has deterministic tie-breakers. Applying an allocation rechecks capacity, preventing a plan from silently producing negative stock.
 - Reports capture household size on the distribution event, avoiding retroactive history changes when a household profile changes.
+- Shift signups validate active status, required skills, and overlaps before filling capacity; additional eligible volunteers are waitlisted in order.
+- When a roster seat opens, the scheduler promotes the first waitlisted volunteer who still meets the shift requirements. Attendance-created hours remain pending review.
+- Coordinators can create bounded weekly or biweekly shift series; each dated occurrence remains independently rostered, cancellable, and auditable.
+- Optional volunteer availability windows and date-specific exceptions are checked before signup and again before automatic waitlist promotion. Legacy volunteers without a configured schedule remain eligible under the existing skill/conflict rules.
 
 ## Quality and safety
 
 - Strict union types constrain domain states.
 - Forms have native constraints plus domain validation and visible errors.
 - Tests cover happy paths and refusal paths, including held/expired lots, over-allocation, visit intervals, cancelled appointment capacity, and time overlap.
+- Shift tests cover capacity, waitlist promotion, skill and overlap checks, cancellation/reopening, attendance timing, pending hours, filters, and CSV safety.
+- Recurrence tests cover weekly/biweekly date generation, occurrence bounds, and rejection of past occurrences.
 - Repository scripts scan for common secrets/PII, verify Git identity/remotes/ignored artifacts, count substantive first-party LOC, and create a reproducible archive with history.
 - The UI includes a skip link, focus styles, semantic tables/headings, responsive layouts, text-backed status, reduced motion, and explicit empty/error states.
 
@@ -42,4 +48,4 @@
 
 ## Demonstration path
 
-Start at the dashboard, open the urgent apple lot, explain why the earlier expiry appears first, and show status controls. Open a distribution for an eligible household and create a FEFO plan spanning lots. Contrast it with a blocked expired or interval-limited household. Schedule an appointment and show capacity remaining. Approve volunteer hours, then demonstrate that report totals change only after approval. Finish with settings/audit and the local-data warning.
+Start at the dashboard, open the urgent apple lot, explain why the earlier expiry appears first, and show status controls. Open a distribution for an eligible household and create a FEFO plan spanning lots. Contrast it with a blocked expired or interval-limited household. In Shift scheduling, create a weekly series, review coverage, add an eligible volunteer, and show how an overflow signup is waitlisted. Mark attendance and explain that generated hours remain pending until approved. Finish with settings/audit and the local-data warning.

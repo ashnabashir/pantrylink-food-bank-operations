@@ -3,6 +3,21 @@ import type { PropsWithChildren } from 'react'
 import { createSeedState } from './seed'
 import { applyAllocations, householdEligibility, validateHousehold, validateHours, validateLot } from '../domain/rules'
 import { validateBackupState } from '../domain/stateBackupService'
+import {
+  cancelScheduledShift,
+  completeScheduledShift,
+  createRecurringShifts,
+  createScheduledShift,
+  joinShift,
+  recordShiftAttendance,
+  reopenCancelledShift,
+  updateShiftDetails,
+  validateVolunteerAvailability,
+  validateShiftSeriesOptions,
+  withdrawFromShift,
+  type ShiftDraft,
+  type ShiftSeriesOptions,
+} from '../domain/shiftScheduling'
 import type {
   Appointment,
   AuditEvent,
@@ -13,8 +28,8 @@ import type {
   InventoryLot,
   PantryState,
   Settings,
-  Shift,
   Volunteer,
+  VolunteerAvailability,
   VolunteerHours,
 } from '../domain/types'
 
@@ -37,6 +52,7 @@ function loadState(): PantryState {
 type NewLot = Omit<InventoryLot, 'id' | 'quantityAvailable' | 'status'>
 type NewHousehold = Omit<Household, 'id' | 'eligibilityStatus'>
 type NewHours = Omit<VolunteerHours, 'id'>
+type NewShift = ShiftDraft
 
 interface PantryActions {
   addLot(input: NewLot): void
@@ -48,7 +64,16 @@ interface PantryActions {
   addAppointment(input: Omit<Appointment, 'id'>): void
   updateAppointment(id: string, patch: Partial<Appointment>): void
   addVolunteer(input: Omit<Volunteer, 'id'>): void
-  addShift(input: Omit<Shift, 'id'>): void
+  updateVolunteerAvailability(volunteerId: string, availability: VolunteerAvailability): void
+  addShift(input: NewShift): void
+  addShiftSeries(input: NewShift, options: ShiftSeriesOptions): void
+  updateShift(id: string, input: ShiftDraft): void
+  joinShift(shiftId: string, volunteerId: string): void
+  withdrawFromShift(shiftId: string, volunteerId: string): void
+  cancelShift(shiftId: string): void
+  reopenShift(shiftId: string): void
+  recordShiftAttendance(shiftId: string, volunteerId: string, status: 'attended' | 'no-show'): void
+  completeShift(shiftId: string): void
   addHours(input: NewHours): void
   approveHours(id: string): void
   consumeInventory(allocations: InventoryAllocation[]): void
@@ -182,13 +207,151 @@ export function PantryProvider({ children }: PropsWithChildren) {
         audit: [audit('VOLUNTEER_CREATED', 'volunteer', volunteer.id, `Added ${volunteer.displayName}.`), ...current.audit],
       }))
     },
+    updateVolunteerAvailability(volunteerId, availability) {
+      const issues = validateVolunteerAvailability(availability)
+      if (issues.length) throw new Error(issues[0].message)
+      mutate((current) => {
+        const volunteer = current.volunteers.find((entry) => entry.id === volunteerId)
+        if (!volunteer) throw new Error('Volunteer could not be found.')
+        return {
+          ...current,
+          volunteers: current.volunteers.map((entry) => entry.id === volunteerId
+            ? { ...entry, availability }
+            : entry),
+          audit: [audit(
+            'VOLUNTEER_AVAILABILITY_UPDATED',
+            'volunteer',
+            volunteerId,
+            `Updated weekly availability for ${volunteer.displayName}.`,
+          ), ...current.audit],
+        }
+      })
+    },
     addShift(input) {
-      const shift: Shift = { ...input, id: id('shift') }
+      const shift = createScheduledShift([], input, Date.now(), id('shift'))[0]
       mutate((current) => ({
         ...current,
         shifts: [shift, ...current.shifts],
         audit: [audit('SHIFT_CREATED', 'shift', shift.id, `Scheduled ${shift.title}.`), ...current.audit],
       }))
+    },
+    addShiftSeries(input, options) {
+      const optionIssues = validateShiftSeriesOptions(options)
+      if (optionIssues.length) throw new Error(optionIssues[0].message)
+      const seriesId = id('shift-series')
+      const shiftIds = Array.from({ length: options.occurrences }, () => id('shift'))
+      mutate((current) => {
+        const shifts = createRecurringShifts(current.shifts, input, options, Date.now(), seriesId, shiftIds)
+        return {
+          ...current,
+          shifts,
+          audit: [audit(
+            'SHIFT_SERIES_CREATED',
+            'volunteer shift series',
+            seriesId,
+            `Scheduled ${options.occurrences} ${options.intervalWeeks === 1 ? 'weekly' : 'biweekly'} occurrences of ${input.title.trim()}.`,
+          ), ...current.audit],
+        }
+      })
+    },
+    updateShift(shiftId, input) {
+      mutate((current) => {
+        const shifts = updateShiftDetails(current.shifts, current.volunteers, shiftId, input)
+        const shift = shifts.find((entry) => entry.id === shiftId)
+        return {
+          ...current,
+          shifts,
+          audit: [audit('SHIFT_UPDATED', 'volunteer shift', shiftId, `Updated ${shift?.title ?? 'shift'} details.`), ...current.audit],
+        }
+      })
+    },
+    joinShift(shiftId, volunteerId) {
+      mutate((current) => {
+        const shifts = joinShift(current.shifts, current.volunteers, shiftId, volunteerId)
+        const updated = shifts.find((entry) => entry.id === shiftId)
+        const waiting = updated?.waitlistVolunteerIds?.includes(volunteerId)
+        return {
+          ...current,
+          shifts,
+          audit: [audit(
+            waiting ? 'SHIFT_WAITLISTED' : 'SHIFT_VOLUNTEER_JOINED',
+            'volunteer shift',
+            shiftId,
+            waiting ? `Added volunteer ${volunteerId} to the waitlist.` : `Added volunteer ${volunteerId} to the roster.`,
+          ), ...current.audit],
+        }
+      })
+    },
+    withdrawFromShift(shiftId, volunteerId) {
+      mutate((current) => {
+        const before = current.shifts.find((entry) => entry.id === shiftId)
+        const next = withdrawFromShift(current.shifts, current.volunteers, shiftId, volunteerId)
+        const after = next.find((entry) => entry.id === shiftId)
+        const promoted = after?.volunteerIds.find((id) => !before?.volunteerIds.includes(id))
+        return {
+          ...current,
+          shifts: next,
+          audit: [audit(
+            'SHIFT_VOLUNTEER_WITHDREW',
+            'volunteer shift',
+            shiftId,
+            promoted ? `Volunteer withdrew; waitlisted volunteer ${promoted} was promoted.` : `Volunteer ${volunteerId} withdrew.`,
+          ), ...current.audit],
+        }
+      })
+    },
+    cancelShift(shiftId) {
+      mutate((current) => ({
+        ...current,
+        shifts: cancelScheduledShift(current.shifts, shiftId, Date.now()),
+        audit: [audit('SHIFT_CANCELLED', 'volunteer shift', shiftId, 'Cancelled the shift and released its roster.'), ...current.audit],
+      }))
+    },
+    reopenShift(shiftId) {
+      mutate((current) => ({
+        ...current,
+        shifts: reopenCancelledShift(current.shifts, shiftId),
+        audit: [audit('SHIFT_REOPENED', 'volunteer shift', shiftId, 'Reopened the shift with an empty roster.'), ...current.audit],
+      }))
+    },
+    recordShiftAttendance(shiftId, volunteerId, status) {
+      mutate((current) => {
+        const shift = current.shifts.find((entry) => entry.id === shiftId)
+        if (!shift) throw new Error('Shift could not be found.')
+        const updated = recordShiftAttendance(shift, volunteerId, status)
+        return {
+          ...current,
+          shifts: current.shifts.map((entry) => entry.id === shiftId ? updated : entry),
+          audit: [audit(
+            'SHIFT_ATTENDANCE_RECORDED',
+            'volunteer shift',
+            shiftId,
+            `Recorded ${status} for volunteer ${volunteerId}.`,
+          ), ...current.audit],
+        }
+      })
+    },
+    completeShift(shiftId) {
+      mutate((current) => {
+        const shift = current.shifts.find((entry) => entry.id === shiftId)
+        if (!shift) throw new Error('Shift could not be found.')
+        const result = completeScheduledShift(shift)
+        const hours = result.hours.map((entry) => ({
+          ...entry,
+          id: `hours-${shift.id}-${entry.volunteerId}`,
+        }))
+        return {
+          ...current,
+          shifts: current.shifts.map((entry) => entry.id === shiftId ? result.shift : entry),
+          hours: [...hours, ...current.hours],
+          audit: [audit(
+            'SHIFT_COMPLETED',
+            'volunteer shift',
+            shiftId,
+            `Completed ${shift.title}; ${hours.length} attendance entries await hours approval.`,
+          ), ...current.audit],
+        }
+      })
     },
     addHours(input) {
       const issues = validateHours(input)

@@ -1,0 +1,876 @@
+.shift-planner {
+  display: grid;
+  gap: 18px;
+}
+
+.shift-planner .page-header {
+  margin-bottom: 0;
+}
+
+.shift-planner-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.shift-planner-notice .inline-alert {
+  flex: 1;
+}
+
+.shift-planner-stats {
+  margin: 0;
+}
+
+.shift-planner-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.shift-week-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shift-week-control > div {
+  display: flex;
+  min-width: 220px;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 8px;
+}
+
+.shift-week-control strong {
+  font-size: 13px;
+}
+
+.shift-week-control small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shift-search,
+.shift-volunteer-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--muted);
+}
+
+.shift-search {
+  width: min(390px, 42%);
+  padding: 0 11px;
+}
+
+.shift-search svg,
+.shift-volunteer-filter svg {
+  width: 16px;
+  height: 16px;
+}
+
+.shift-search input,
+.shift-volunteer-filter select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.shift-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.shift-phase-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.shift-phase-filters button {
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.shift-phase-filters button:hover {
+  background: #eef4f0;
+  color: var(--ink);
+}
+
+.shift-phase-filters button.active {
+  border-color: #c9e2d2;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+.shift-filter-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.shift-volunteer-filter {
+  min-width: 175px;
+  padding: 0 9px;
+}
+
+.shift-checkbox-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.shift-checkbox-filter input,
+.shift-skill-picker input {
+  accent-color: var(--brand);
+}
+
+.shift-series-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, .7fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.shift-series-hint {
+  grid-column: 1 / -1;
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shift-series-tag {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.shift-insights {
+  overflow: hidden;
+}
+
+.shift-insights .card-header {
+  padding-bottom: 12px;
+}
+
+.shift-insight-body {
+  display: grid;
+  grid-template-columns: minmax(260px, .8fr) minmax(320px, 1fr);
+  gap: 22px;
+  padding: 4px 21px 20px;
+}
+
+.shift-insight-meter {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px;
+  border-radius: 11px;
+  background: #f7faf8;
+}
+
+.shift-ring {
+  --coverage: 0%;
+  display: flex;
+  width: 112px;
+  height: 112px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 78%, transparent 80% 99%), conic-gradient(var(--brand) var(--coverage), #e3ebe5 0);
+  color: var(--ink);
+}
+
+.shift-ring strong {
+  font: 800 24px 'Manrope', sans-serif;
+}
+
+.shift-ring span {
+  max-width: 80px;
+  color: var(--muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+.shift-insight-metrics {
+  display: grid;
+  gap: 11px;
+}
+
+.shift-insight-metrics span {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shift-insight-metrics strong {
+  color: var(--ink);
+  font: 700 20px 'Manrope', sans-serif;
+}
+
+.shift-skill-gap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.shift-skill-gap-list > strong {
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+
+.shift-skill-gap-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: #fafcfb;
+  font-size: 11px;
+}
+
+.shift-skill-gap-list > div span:last-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.shift-skill-gap-list .gap-count {
+  color: var(--warning);
+}
+
+.shift-skill-gap-list .covered-count {
+  color: var(--brand);
+}
+
+.shift-skill-gap-list p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.shift-calendar {
+  display: grid;
+  gap: 18px;
+}
+
+.shift-day-group {
+  display: grid;
+  gap: 9px;
+}
+
+.shift-day-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shift-day-date {
+  color: var(--ink);
+  font: 700 14px 'Manrope', sans-serif;
+}
+
+.shift-day-list {
+  display: grid;
+  gap: 10px;
+}
+
+.shift-card {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.shift-card-cancelled {
+  background: #fbf9f9;
+}
+
+.shift-card-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 12px;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.shift-card-time svg {
+  color: var(--brand);
+}
+
+.shift-card-time strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.shift-card-time span {
+  font-size: 11px;
+}
+
+.shift-card-main {
+  min-width: 0;
+}
+
+.shift-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shift-card-heading h3 {
+  margin: 3px 0 7px;
+  font-size: 16px;
+}
+
+.shift-card-eyebrow {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.shift-card-notes {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+
+.shift-card-progress {
+  max-width: 500px;
+  margin: 7px 0 10px;
+}
+
+.shift-card-progress .progress-wrap {
+  width: 100%;
+}
+
+.shift-card-skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0;
+}
+
+.shift-card-skills > span:first-child,
+.shift-no-skills {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.shift-skill-warning,
+.shift-waitlist-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  color: var(--warning);
+  font-size: 11px;
+}
+
+.shift-skill-warning svg,
+.shift-waitlist-summary svg {
+  width: 14px;
+  height: 14px;
+}
+
+.shift-waitlist-summary {
+  color: var(--info);
+}
+
+.shift-card-roster-toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.shift-card-roster-toggle .button {
+  min-height: 31px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.shift-card-roster-toggle .button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.shift-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.shift-card-actions .button {
+  min-height: 32px;
+  padding: 6px 9px;
+  font-size: 11px;
+}
+
+.shift-attendance-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.shift-attendance-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+}
+
+.shift-volunteer-avatar,
+.shift-waitlist-position {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f4ed;
+  color: var(--brand-dark);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.shift-attendance-person {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.shift-attendance-person strong {
+  font-size: 11px;
+}
+
+.shift-attendance-person span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shift-attendance-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.shift-attendance-actions .button {
+  min-height: 29px;
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+.shift-attendance-actions .button svg {
+  width: 13px;
+  height: 13px;
+}
+
+.shift-roster-empty {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shift-form,
+.shift-roster-dialog {
+  display: grid;
+  gap: 15px;
+}
+
+.shift-skill-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.shift-availability-picker {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.shift-availability-picker legend {
+  padding: 0 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.shift-availability-picker > p {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.shift-availability-day {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(90px, .75fr) 16px minmax(90px, .75fr);
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  font-size: 10px;
+}
+
+.shift-availability-day label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shift-availability-day input[type='checkbox'] {
+  accent-color: var(--brand);
+}
+
+.shift-availability-day input[type='time'] {
+  width: 100%;
+  min-width: 0;
+}
+
+.shift-skill-picker legend {
+  padding: 0 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.shift-skill-picker p {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.shift-skill-picker > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.shift-skill-picker label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: #f7faf8;
+  font-size: 11px;
+}
+
+.shift-roster-progress {
+  padding: 12px;
+  border-radius: 9px;
+  background: #f7faf8;
+}
+
+.shift-roster-progress p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.shift-roster-assignment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.shift-roster-assignment > .button {
+  margin-bottom: 1px;
+}
+
+.shift-roster-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shift-roster-lists section {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.shift-roster-lists h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.shift-roster-lists h3 span {
+  color: var(--muted);
+}
+
+.shift-roster-person {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  border-top: 1px solid var(--line);
+}
+
+.shift-roster-person > div {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.shift-roster-person strong {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shift-roster-person > div span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shift-roster-person .icon-button,
+.shift-roster-person .button {
+  width: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 4px;
+}
+
+.shift-waitlist-position {
+  width: 24px;
+  height: 24px;
+  background: #e7f1f7;
+  color: var(--info);
+}
+
+.shift-waitlist-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #eef5f8;
+  color: #315d72;
+  font-size: 10px;
+}
+
+.shift-waitlist-note svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+@media (max-width: 1050px) {
+  .shift-card {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .shift-card-actions {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .shift-insight-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .shift-planner .page-header {
+    align-items: flex-start;
+  }
+
+  .shift-planner .page-header .page-actions {
+    flex-wrap: wrap;
+  }
+
+  .shift-planner-toolbar,
+  .shift-filter-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .shift-week-control {
+    justify-content: space-between;
+  }
+
+  .shift-week-control > div {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .shift-search {
+    width: 100%;
+  }
+
+  .shift-filter-controls {
+    justify-content: space-between;
+  }
+
+  .shift-phase-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 3px;
+  }
+
+  .shift-phase-filters button {
+    flex: none;
+  }
+
+  .shift-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 13px;
+  }
+
+  .shift-card-time {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border: 0;
+    padding: 0;
+  }
+
+  .shift-card-actions {
+    grid-column: 1;
+  }
+
+  .shift-attendance-row {
+    flex-wrap: wrap;
+  }
+
+  .shift-attendance-actions {
+    width: 100%;
+    padding-left: 39px;
+  }
+
+  .shift-roster-lists {
+    grid-template-columns: 1fr;
+  }
+
+  .shift-series-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .shift-insight-meter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shift-planner .page-header .page-actions {
+    width: 100%;
+  }
+
+  .shift-planner .page-header .page-actions .button {
+    flex: 1;
+  }
+
+  .shift-filter-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shift-volunteer-filter {
+    width: 100%;
+  }
+
+  .shift-skill-picker > div {
+    grid-template-columns: 1fr;
+  }
+
+  .shift-roster-assignment {
+    grid-template-columns: 1fr;
+  }
+
+  .shift-card-heading {
+    align-items: flex-start;
+  }
+
+  .shift-card-roster-toggle {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shift-planner *,
+  .shift-planner *::before,
+  .shift-planner *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

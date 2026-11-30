@@ -8,6 +8,10 @@
 - [ ] Ineligible, expired, and visit-interval households are blocked with a reason.
 - [ ] Appointment capacity excludes cancelled/no-show records and prevents overbooking.
 - [ ] Volunteer hours require valid values and approval before reports count them.
+- [ ] Shift scheduling blocks skill and time conflicts, caps roster size, and promotes an eligible waitlisted volunteer when a seat opens.
+- [ ] Attendance cannot be recorded before the shift starts; completed attendance creates pending, not automatically approved, volunteer hours.
+- [ ] Recurring shifts are bounded to 2–12 dated weekly/biweekly occurrences and remain independently rostered.
+- [ ] Configured weekly volunteer availability and date exceptions affect recommendations, signups, and waitlist promotions; legacy volunteers without availability retain the previous behavior.
 - [ ] Date-range reports and CSV export work.
 - [ ] Settings persist after refresh and reset restores fictional seed data.
 - [ ] Unknown routes show a recovery link.

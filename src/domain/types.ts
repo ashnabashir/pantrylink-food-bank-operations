@@ -116,6 +116,19 @@ export interface Volunteer {
   skills: string[]
   active: boolean
   joinedOn: ISODate
+  availability?: VolunteerAvailability
+}
+
+export interface VolunteerAvailabilityWindow {
+  weekday: number
+  startsAt: string
+  endsAt: string
+}
+
+export interface VolunteerAvailability {
+  mode: 'weekly' | 'unrestricted'
+  weeklyWindows: VolunteerAvailabilityWindow[]
+  unavailableDates: ISODate[]
 }
 
 export interface Shift {
@@ -125,6 +138,12 @@ export interface Shift {
   endsAt: string
   capacity: number
   volunteerIds: ID[]
+  waitlistVolunteerIds?: ID[]
+  attendance?: Record<ID, 'expected' | 'attended' | 'no-show'>
+  status?: 'open' | 'completed' | 'cancelled'
+  seriesId?: ID
+  seriesOccurrence?: number
+  seriesLength?: number
   requiredSkills: string[]
   notes: string
 }
